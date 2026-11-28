@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -13,11 +13,15 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    setInterest(t.contact.interests[0]);
+  }, [t]);
+
   const buildSummaryText = () => {
     return [
-      `RAAD Platform Demo Request`,
+      `RAAD Platform Inquiry`,
       `Name: ${name || '-'}`,
-      `School/Org: ${school || '-'}`,
+      `School/Fleet: ${school || '-'}`,
       `Phone: ${phone || '-'}`,
       `Interest: ${interest}`,
       `Message: ${message || '-'}`,
@@ -42,10 +46,10 @@ export function ContactSection() {
         await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, school, phone, interest, message }),
+          body: JSON.stringify({ name, school, phone, interest, message, source: 'website-form' }),
         });
       } catch {
-        // Fallback still marks ready for WhatsApp/Email dispatch
+        // Confirmation still lets user send via WhatsApp/Email
       }
     }
     setSubmitted(true);
@@ -65,7 +69,6 @@ export function ContactSection() {
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
-          {/* Contact Info Card */}
           <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-7 backdrop-blur-xl sm:p-8 lg:col-span-5">
             <h3 className="font-display text-xl font-bold text-white">{t.contact.infoTitle}</h3>
 
@@ -157,7 +160,6 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Interactive Form */}
           <form
             onSubmit={handleSubmit}
             className="rounded-3xl border border-slate-800 bg-slate-900/70 p-7 backdrop-blur-xl sm:p-8 lg:col-span-7"

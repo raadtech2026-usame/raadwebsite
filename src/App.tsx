@@ -7,6 +7,7 @@ import { AppsSection } from './components/AppsSection';
 import { ErpSection } from './components/ErpSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { RaadAssistantWidget } from './components/RaadAssistantWidget';
 
 export function App() {
   return (
@@ -22,6 +23,7 @@ export function App() {
           <ContactSection />
         </main>
         <Footer />
+        <RaadAssistantWidget />
       </div>
     </LanguageProvider>
   );

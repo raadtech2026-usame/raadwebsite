@@ -1,11 +1,17 @@
 export type Language = 'so' | 'en';
 
+export interface AssistantFaq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface TranslationSchema {
   nav: {
     platform: string;
-    showcase: string;
+    cameras: string;
     apps: string;
-    erp: string;
+    finance: string;
     contact: string;
     login: string;
     demo: string;
@@ -24,7 +30,7 @@ export interface TranslationSchema {
       gps: string;
       video: string;
       apps: string;
-      erp: string;
+      finance: string;
     };
     metrics: Array<{ value: string; label: string }>;
   };
@@ -40,12 +46,12 @@ export interface TranslationSchema {
       bullets: string[];
     }>;
   };
-  showcase3d: {
+  camerasSection: {
     eyebrow: string;
     title: string;
     subtitle: string;
     tabs: Array<{
-      id: 'gps' | 'video' | 'apps' | 'erp';
+      id: 'counting' | 'adas' | 'dms' | 'gps';
       label: string;
       badge: string;
       headline: string;
@@ -57,26 +63,22 @@ export interface TranslationSchema {
     eyebrow: string;
     title: string;
     subtitle: string;
-    parentCard: {
+    roles: Array<{
+      id: 'driver' | 'parent' | 'admin';
+      label: string;
       badge: string;
       title: string;
       desc: string;
       features: string[];
-      mockStatus: string;
-      mockEta: string;
-      mockNotice: string;
-    };
-    driverCard: {
-      badge: string;
-      title: string;
-      desc: string;
-      features: string[];
-      mockTrip: string;
-      mockBoarded: string;
-      mockNextStop: string;
-    };
+      pages: Array<{
+        tabLabel: string;
+        headerTitle: string;
+        statusBadge: string;
+        cards: Array<{ title: string; subtitle: string; metric: string }>;
+      }>;
+    }>;
   };
-  erpSection: {
+  financeSection: {
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -84,6 +86,15 @@ export interface TranslationSchema {
       title: string;
       desc: string;
       tag: string;
+    }>;
+    ledgerTitle: string;
+    ledgerSubtitle: string;
+    buses: Array<{
+      bus: string;
+      source: string;
+      income: string;
+      expense: string;
+      profit: string;
     }>;
     workflowTitle: string;
     workflowSteps: Array<{ step: string; title: string; desc: string }>;
@@ -115,11 +126,29 @@ export interface TranslationSchema {
     submitOnline: string;
     sentSuccess: string;
   };
+  assistant: {
+    prompts: string[];
+    headerTitle: string;
+    headerStatus: string;
+    welcomeMessage: string;
+    quickQuestionsTitle: string;
+    faqs: AssistantFaq[];
+    contactPromptTitle: string;
+    contactPromptDesc: string;
+    openFormBtn: string;
+    namePlaceholder: string;
+    orgPlaceholder: string;
+    phonePlaceholder: string;
+    notePlaceholder: string;
+    submitToSystem: string;
+    sendWhatsappBtn: string;
+    submittedNotice: string;
+    submittedLocalNotice: string;
+  };
   footer: {
     tagline: string;
     platformTitle: string;
     companyTitle: string;
-    connectTitle: string;
     rights: string;
     builtFor: string;
   };
@@ -129,9 +158,9 @@ export const translations: Record<Language, TranslationSchema> = {
   so: {
     nav: {
       platform: 'Nidaamka',
-      showcase: '3D Muuqaal',
+      cameras: 'Kaamirooyinka & GPS',
       apps: 'Mobile Apps',
-      erp: 'School ERP',
+      finance: 'Dakhliga Basaska',
       contact: 'La Xiriir',
       login: 'Gal Nidaamka',
       demo: 'Dalbo Demo',
@@ -139,216 +168,349 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       badge: 'RAAD Platform • Muqdisho, Soomaaliya',
       titleStart: 'Maamulka Casriga ah ee ',
-      titleHighlight: 'Basaska Dugsiyada',
-      titleEnd: ' & Nidaamka School ERP',
+      titleHighlight: 'Basaska & Kaamirooyinka AI',
+      titleEnd: ' + Xisaabinta Dakhliga',
       subtitle:
-        'Hal nidaam oo isku xira GPS-ka tooska ah (JT808), kaamirooyinka baska (JT1078), App-yada Waalidka iyo Darawalka, iyo maamulka maaliyadda & ardayda ee dugsiga.',
+        'Hal nidaam oo buuxa oo isku xira GPS-ka dhammaan basaska halka ay kala joogaan, kaamirooyinka casriga ah (tirinta dadka, ka hortagga shilalka ADAS, ilaalinta darawalka), App-yada Darawalka, Waalidka & Maamulka, iyo ogaanshaha dakhliga ka soo gala bas walba.',
       ctaPrimary: 'Dalbo Demo Bilaash ah',
       ctaSecondary: 'Gal Dashboard-ka',
-      liveLabel: 'Xog Toos ah • 3D Telematics',
-      liveDesc: 'La soco meesha basku marayo, xawaaraha, iyo kaamirooyinka gudaha ilbiriqsi kasta.',
+      liveLabel: 'Kormeer Toos ah • Nidaamka RAAD',
+      liveDesc: 'La soco meesha bas walba marayo, kaamirooyinka AI, iyo tirada rakaabka ilbiriqsi kasta.',
       telemetry: {
-        gps: 'GPS JT808 Toos ah',
-        video: 'Kaamirooyin JT1078',
-        apps: 'App-ka Waalidka & Darawalka',
-        erp: 'School ERP & Maaliyad',
+        gps: 'GPS-ka Dhammaan Basaska',
+        video: 'Kaamirooyin AI & ADAS',
+        apps: 'Driver • Parent • Admin',
+        finance: 'Dakhliga Bas Walba',
       },
       metrics: [
-        { value: 'JT808 / JT1078', label: 'Heerka Telematics & Fiidiyowga' },
-        { value: '24/7', label: 'La Socod & Ogeysiis Toos ah' },
-        { value: '4-in-1', label: 'Web, Mobile, GPS & ERP Hal Meel' },
+        { value: 'AI Cameras', label: 'Tirinta Dadka, ADAS & Darawalka' },
+        { value: 'Live GPS', label: 'Meesha Bas Walba Marayo 24/7' },
+        { value: 'Per-Bus P&L', label: 'Dakhliga & Kharashka Bas Kasta' },
       ],
     },
     pillars: {
-      eyebrow: 'Awoodaha Muhiimka ah',
-      title: 'Dhammaan Adeegyada ay Shirkadda RAAD Bixiso',
+      eyebrow: 'Awoodaha Nidaamka RAAD',
+      title: 'Teknoolajiyad Casri ah oo Ilaalisa Badqabka & Dakhliga Basaskaaga',
       subtitle:
-        'Waxaan u dhisnay dugsiyada iyo shirkadaha gaadiidka ardayda nidaam sugan, degdeg ah, oo waalidka siiya kalsooni buuxda.',
+        'Waxaa loo dhisay dugsiyada iyo shirkadaha basaska si maamulku u helo xog dhab ah oo ku saabsan badqabka, dhaqdhaqaaqa, iyo lacagta bas walba.',
       items: [
         {
+          id: 'counting',
+          tag: '01 • AI PASSENGER COUNT',
+          title: 'Kaamirada Tirisa Dadka / Ardayda',
+          desc: 'Kaamiro AI ah oo si toos ah u tirisa qof kasta oo baska soo fuula ama ka dega albaabka, iyadoo diiwaangelinaysa tirada saxda ah ee saaran.',
+          bullets: [
+            'Tirinta tooska ah ee rakaabka ama ardayda soo gala & kuwa baxa',
+            'Isbarbardhigga tirada dadka raacay & lacagta soo xarootay',
+            'Digniin haddii qof ku haro baska dhammaadka safarka',
+          ],
+        },
+        {
+          id: 'adas',
+          tag: '02 • ADAS ROAD SAFETY',
+          title: 'Kaamirada ADAS ee Wadada & Shilalka',
+          desc: 'Kaamiro horay u jeedda oo akhrida waddada, ogaata halista shilalka ka hor intaysan dhicin, kana digta u dhowaanshaha baabuurta kale.',
+          bullets: [
+            'Digniin degdeg ah haddii baabuurka hore si kedis ah u istaago',
+            'Ogaanshaha ka-bixidda haadka waddada (Lane Departure)',
+            'Kaydinta dhacdooyinka waddada iyo caddeymaha shilalka',
+          ],
+        },
+        {
+          id: 'dms',
+          tag: '03 • DRIVER MONITORING',
+          title: 'Kaamirada Ilaalisa Darawalka',
+          desc: 'Kaamiro AI ah oo la socota feejignaanta darawalka inta uu gaariga kaxaynayo si loo ilaaliyo nolosha ardayda iyo rakaabka.',
+          bullets: [
+            'Ogaanshaha hurdada, daalka, iyo indho-is-qabsiga darawalka',
+            'Digniin marka darawalku taleefan ku hadlo ama jeesto',
+            'Warbixinta hab-dhaqanka wadista darawal kasta',
+          ],
+        },
+        {
           id: 'gps',
-          tag: '01 • TELEMATICS',
-          title: 'La Socodka GPS-ka Basaska (JT808)',
-          desc: 'Arag meel kasta oo uu basku marayo waqtiga dhabta ah, xawaaraha, jidadka (routes), iyo xuduudaha amniga (geofencing).',
+          tag: '04 • LIVE FLEET GPS',
+          title: 'La Socodka GPS-ka Dhammaan Basaska',
+          desc: 'Arag khariidad nool oo muujinaysa halka ay kala joogaan dhammaan basaskaaga, xawaaraha, joogsiyada, iyo waqtiga ay gaarayaan.',
           bullets: [
-            'Cusboonaysiin toos ah (Real-time map & WebSocket)',
-            'Digniinno xawaare-dhaaf iyo leexasho jidka ah',
-            'Taariikhda safarrada iyo warbixinnada joogsiga',
-          ],
-        },
-        {
-          id: 'video',
-          tag: '02 • LIVE VIDEO',
-          title: 'Kaamirooyinka Tooska ah ee Baska (JT1078)',
-          desc: 'Daawo muuqaalka gudaha iyo dibadda baska si toos ah (Live Stream & Playback) adigoo jooga xafiiska maamulka dugsiga.',
-          bullets: [
-            'Ilaa 4 kanaal oo kaamiro ah hal bas gudihiis',
-            'Dib-u-daawasho (Playback) marka baaritaan loo baahdo',
-            'Amni adag oo u gaar ah maamulka la oggolaaday',
-          ],
-        },
-        {
-          id: 'apps',
-          tag: '03 • MOBILE APPS',
-          title: 'App-ka Waalidka & App-ka Darawalka',
-          desc: 'Labo adeeg oo ku jira hal app oo casri ah: waalidku wuxuu helaa ogeysiis marka ardaygu raaco ama ka dego baska, darawalkuna wuxuu maamulaa liiska ardayda.',
-          bullets: [
-            'Ogeysiis degdeg ah: "Basku wuxuu soo jiraa 3 daqiiqo"',
-            'Xaqiijinta fuulitaanka & degitaanka ardayga',
-            'Liiska joogsiyada & waddada darawalka (Turn-by-turn)',
-          ],
-        },
-        {
-          id: 'erp',
-          tag: '04 • SCHOOL ERP',
-          title: 'Maamulka Dugsiga & Maaliyadda (School ERP)',
-          desc: 'Maamul diiwaanka ardayda, fasallada, waalidiinta, biilasha (Invoices), lacag-bixinta, dakhliga iyo kharashka dugsiga hal dashboard.',
-          bullets: [
-            'Qorshaha lacagta ardayda (Fee Plans) & rasiidyada',
-            'Xisaabinta dakhliga bas kasta & kharashyada shidaalka',
-            'Kala-soocidda deymaha dhiman (Partial payments & balances)',
+            'Dhammaan basaska hal khariidad gudaheed (Live Fleet Map)',
+            'Digniinno xawaare-dhaaf ah iyo ka-leexasho jidka ah',
+            'Taariikhda safarrada maalin kasta & masaafada la jaray',
           ],
         },
       ],
     },
-    showcase3d: {
-      eyebrow: 'Tijaabo Isdhexgal 3D ah',
-      title: 'Arag Sida Nidaamka RAAD u Shaqeeyo',
+    camerasSection: {
+      eyebrow: 'Kormeerka Nidaamka',
+      title: 'Arag Sida Kaamirooyinka AI & GPS-ka u Shaqeeyaan',
       subtitle:
-        'Riix qaybaha hoose si aad u aragto shaashadaha nool ee xarumaha maamulka, gaadiidka, iyo xisaabaadka dugsiga.',
+        'Dooro qayb kasta oo hoose si aad u aragto muuqaalka 3D iyo xogta tooska ah ee kaamirooyinka casriga ah iyo khariidadda basaska.',
       tabs: [
         {
+          id: 'counting',
+          label: 'Tirinta Dadka (AI)',
+          badge: 'AI PASSENGER COUNTER',
+          headline: 'Ogoow tirada saxda ah ee saaran bas walba waqti kasta',
+          summary:
+            'Kaamirada saaran albaabka baska waxay si otomaatig ah u tirisaa ardayda iyo rakaabka soo fuula ama ka dega, taasoo ka hortagta khalad iyo lunsasho.',
+          stats: [
+            { label: 'Saaran Hadda', value: '34 Rakaab' },
+            { label: 'Soo Fuulay / Degay', value: '+42 / -8' },
+            { label: 'Saxnaanta AI', value: '99.2% Live' },
+          ],
+        },
+        {
+          id: 'adas',
+          label: 'Kaamirada ADAS (Wadada)',
+          badge: 'ADAS COLLISION GUARD',
+          headline: 'Ka hortagga shilalka & ogaanshaha dhacdooyinka waddada',
+          summary:
+            'Kaamirada ADAS waxay cabbirtaa fogaanta baabuurta kale, xarriiqda waddada, iyo khataraha soo wajaha baska iyadoo siinaysa digniin degdeg ah.',
+          stats: [
+            { label: 'Fogaanta Hore', value: '18.4m Safe' },
+            { label: 'Xaaladda Haadka', value: 'Centered' },
+            { label: 'Dhacdooyinka', value: 'Auto-Clipped' },
+          ],
+        },
+        {
+          id: 'dms',
+          label: 'Ilaalinta Darawalka',
+          badge: 'DRIVER SAFETY AI',
+          headline: 'Hubi in darawalku feejigan yahay safar kasta',
+          summary:
+            'Nidaamku wuxuu isla markiiba ogaadaa haddii darawalku hurdo dareemo, taleefan isticmaalo, ama uu ka jeesto waddada, wuxuuna u diraa digniin maamulka.',
+          stats: [
+            { label: 'Feejignaanta', value: '98% Focused' },
+            { label: 'Taleefan / Jeedis', value: '0 Alerts' },
+            { label: 'Xaaladda', value: 'Active Monitor' },
+          ],
+        },
+        {
           id: 'gps',
-          label: 'GPS Tracking (JT808)',
-          badge: 'LIVE MAP • MOGADISHU',
-          headline: 'La socodka tooska ah ee dhammaan basaska dugsiga',
+          label: 'GPS-ka Basaska',
+          badge: 'LIVE FLEET MAP',
+          headline: 'Arag halka ay kala joogaan dhammaan basaskaaga hal mar',
           summary:
-            'Kormeer boqollaal bas hal khariidad gudaheed. Ogoow baska soo daahay, kan joogsiga maraya, iyo waqtiga uu dugsiga gaarayo.',
+            'Xafiiska maamulka wuxuu si toos ah u arkaa bas kasta halka uu marayo, xawaarihiisa, cidda kaxaysa, iyo waqtiga uu gaarayo goobta.',
           stats: [
-            { label: 'Basaska Nool', value: '24 / 24 Online' },
-            { label: 'Xawaaraha Celcelis', value: '38 km/h' },
-            { label: 'Xawaaraha Xogta', value: '< 1.2s Latency' },
-          ],
-        },
-        {
-          id: 'video',
-          label: 'Live Video (JT1078)',
-          badge: '4CH MDVR • ENCRYPTED',
-          headline: 'Kaamirooyin toos ah oo kormeera badqabka ardayda',
-          summary:
-            'Kaamirooyinka ku xiran baska waxay si toos ah ugu soo dirayaan muuqaalka qolka maamulka iyagoo adeegsanaya borotokoolka JT1078.',
-          stats: [
-            { label: 'Kanaalada Baska', value: '4 HD Cameras' },
-            { label: 'Borotokoolka', value: 'JT/T 1078 Relay' },
-            { label: 'Kaydinta', value: 'Live + Playback' },
-          ],
-        },
-        {
-          id: 'apps',
-          label: 'Parent & Driver Apps',
-          badge: 'ANDROID & IOS',
-          headline: 'Xiriir joogto ah oo u dhexeeya dugsiga, darawalka & waalidka',
-          summary:
-            'Waalidku uma baahna inuu waco darawalka subax kasta. App-ka ayaa si toos ah ugu sheegaya halka basku marayo iyo marka ardaygu soo fuulo.',
-          stats: [
-            { label: 'Ogeysiiska Waalidka', value: 'Instant Push' },
-            { label: 'Hubinta Ardayga', value: 'Check-In / Out' },
-            { label: 'Darawalka', value: 'Route Manifest' },
-          ],
-        },
-        {
-          id: 'erp',
-          label: 'School ERP & Finance',
-          badge: 'DECIMAL PRECISION',
-          headline: 'Xisaabaadka ardayda, biilasha & maamulka dugsiga oo sax ah',
-          summary:
-            'Laga bilaabo diiwaangelinta ardayga iyo fasallada ilaa soo saarista biilasha, lacag-qabashada qayb-qaybta ah, iyo warbixinnada dakhliga iyo kharashka.',
-          stats: [
-            { label: 'Biilasha Bishan', value: '94.6% Collected' },
-            { label: 'Dakhliga Basaska', value: 'Per-Bus P&L' },
-            { label: 'Kharashaadka', value: 'Fuel & Maint.' },
+            { label: 'Basaska Socda', value: '18 / 20 Active' },
+            { label: 'Xawaaraha Celcelis', value: '36 km/h' },
+            { label: 'Cusboonaysiinta', value: 'Live Sync' },
           ],
         },
       ],
     },
     appsSection: {
-      eyebrow: 'Mobile Ecosystem',
-      title: 'Hal App oo U Adeega Waalidka & Darawalka',
+      eyebrow: 'Mobile Apps (3D Experience)',
+      title: 'Hal Nidaam oo Mobile ah: Darawalka, Waalidka & Maamulka',
       subtitle:
-        'Naqshad sahlan oo qof walba fahmi karo, ku shaqaysa internet-ka caadiga ah ee mobile-ka, isla markaana ku hadasha Soomaali iyo Ingiriisi.',
-      parentCard: {
-        badge: 'WAALIDKA (PARENT)',
-        title: 'Nabadgelyo & Xog Ogaal Buuxa',
-        desc: 'Ka daawo khariidadda halka uu marayo baska ilmahaagu, hel ogeysiis markuu soo dhowaado, ogowna waqtiga saxda ah ee uu dugsiga galo.',
-        features: [
-          'Daawo baska ilmahaaga oo ku socda khariidad toos ah',
-          'Ogeysiis degdeg ah marka la qaado ama la dejiyo ardayga',
-          'La soco biilasha dugsiga & taariikhda lacag-bixinta',
-        ],
-        mockStatus: 'Baska #04 • Waddada Maka Al-Mukarama',
-        mockEta: 'Wuxuu ku soo gaarayaa 3 daqiiqo gudahood',
-        mockNotice: 'Axmed Cumar wuu fuulay baska • 06:42 AM',
-      },
-      driverCard: {
-        badge: 'DARAWALKA (DRIVER)',
-        title: 'Hawl Fudud & Nidaam Cad',
-        desc: 'Darawalku wuxuu si fudud u arkaa joogsiyada u harsan, liiska ardayda la qaadayo, iyo kuwa fasaxa qaatay.',
-        features: [
-          'Liiska ardayda joogsi kasta (Pickup & Drop-off)',
-          'Hal gujin oo lagu xaqiijiyo ardayga fuulay / degay',
-          'Bilaabidda & dhammaystirka safarka (Start / End Trip)',
-        ],
-        mockTrip: 'Safarka Subaxda • Route B-12',
-        mockBoarded: '18 / 20 Arday ayaa saaran',
-        mockNextStop: 'Joogsiga Xiga: Isgoyska KM4 (400m)',
-      },
-    },
-    erpSection: {
-      eyebrow: 'School ERP & Finance',
-      title: 'Maamulka Dugsiga iyo Xisaabaadka oo Isku Dhafan',
-      subtitle:
-        'Halkii aad u isticmaali lahayd Excel ama buugaag kala go’an, RAAD wuxuu isku xiraa diiwaanka ardayda, gaadiidka, iyo lacagaha dugsiga.',
-      cards: [
+        'Dooro doorka aad rabto si aad uga dhex aragto taleefanka qaab 3D ah bogagga u soo baxaya Darawalka, Waalidka, iyo Maamulka (Org Admin).',
+      roles: [
         {
-          tag: 'STUDENTS & CLASSES',
-          title: 'Diiwaanka Ardayda & Fasallada',
-          desc: 'Ku xir arday kasta fasalkiisa, waalidkiisa, iyo baska uu raaco iyadoo taariikhdu kaydsan tahay.',
+          id: 'driver',
+          label: 'Darawalka (Driver)',
+          badge: 'DRIVER APP',
+          title: 'Bogagga u Soo Baxaya Darawalka',
+          desc: 'Darawalku wuxuu taleefankiisa ka arkaa safarka u qorshaysan, joogsiyada xiga, liiska ardayda/rakaabka la qaadayo, iyo xaaladda kaamirooyinka.',
+          features: [
+            'Bilow & Dhammee safarka hal gujin (Start / End Trip)',
+            'Liiska joogsiyada iyo tirada ardayda joogsi kasta',
+            'Xaqiijinta fuulitaanka & degitaanka rakaabka',
+          ],
+          pages: [
+            {
+              tabLabel: 'Safarka',
+              headerTitle: 'Safarka Subaxda • Bus #04',
+              statusBadge: 'SOCDA',
+              cards: [
+                { title: 'Joogsiga Xiga: KM4', subtitle: '400m • 2 daqiiqo', metric: '6 Arday' },
+                { title: 'Wadarta Saaran', subtitle: 'Kaamirada AI + Liiska', metric: '22 / 24' },
+                { title: 'Waddada Route B-12', subtitle: 'Hodan -> Dugsiga', metric: 'On Time' },
+              ],
+            },
+            {
+              tabLabel: 'Ardayda',
+              headerTitle: 'Liiska Fuulitaanka • KM4',
+              statusBadge: 'CHECK-IN',
+              cards: [
+                { title: 'Axmed Cumar', subtitle: 'Waalid: Cumar Cali', metric: 'Fuulay ✓' },
+                { title: 'Xaliimo Xasan', subtitle: 'Waalid: Xasan Nuur', metric: 'Fuushay ✓' },
+                { title: 'Cabdiqani Maxamed', subtitle: 'Joogsiga Taleex', metric: 'Sugaya' },
+              ],
+            },
+            {
+              tabLabel: 'Kaamiro',
+              headerTitle: 'Xaaladda Qalabka Baska',
+              statusBadge: 'ONLINE',
+              cards: [
+                { title: 'GPS Tracker', subtitle: 'Maka Al-Mukarama Rd', metric: '38 km/h' },
+                { title: 'Kaamirada ADAS & Darawal', subtitle: 'Feejignaan Wanaagsan', metric: 'Active' },
+                { title: 'Kaamirada Tirinta', subtitle: 'Albaabka Baska', metric: '22 Inside' },
+              ],
+            },
+          ],
         },
         {
-          tag: 'INVOICING & FEES',
-          title: 'Biilasha & Lacag-bixinta',
-          desc: 'Soo saar biilasha bisha ama simistarka, diiwaangeli lacag-bixinta buuxda ama qaybta (partial), una dir rasiid waalidka.',
+          id: 'parent',
+          label: 'Waalidka (Parent)',
+          badge: 'PARENT APP',
+          title: 'Bogagga u Soo Baxaya Waalidka',
+          desc: 'Waalidku wuxuu toos uga arkaa taleefanka meesha uu marayo baska ilmihiisu saaran yahay, ogeysiisyada imaanshaha, iyo taariikhda safarka.',
+          features: [
+            'Khariidad toos ah oo muujinaysa meesha basku marayo',
+            'Ogeysiis degdeg ah marka ilmuhu baska raaco ama ka dego',
+            'Taariikhda safarrada subax & galab oo kaydsan',
+          ],
+          pages: [
+            {
+              tabLabel: 'Khariidad',
+              headerTitle: 'Baska #04 • Meesha uu Marayo',
+              statusBadge: '3 MIN ETA',
+              cards: [
+                { title: 'Waddada Maka Al-Mukarama', subtitle: 'Ku soo dhowaada guriga', metric: '35 km/h' },
+                { title: 'Axmed Cumar', subtitle: 'Wuu fuulay baska 06:42 AM', metric: 'Saaran' },
+                { title: 'Darawalka: Maxamed', subtitle: 'Badqabka ADAS: Hagaagsan', metric: 'Verified' },
+              ],
+            },
+            {
+              tabLabel: 'Ogeysiis',
+              headerTitle: 'Ogeysiisyada Tooska ah',
+              statusBadge: 'LIVE ALERTS',
+              cards: [
+                { title: 'Basku wuu soo dhow yahay', subtitle: '2 daqiiqo ayuu ku soo gaarayaa', metric: '06:39 AM' },
+                { title: 'Ilmahaagu baska wuu raacay', subtitle: 'Xaqiijin kaamiro & darawal', metric: '06:42 AM' },
+                { title: 'Wuxuu gaaray dugsiga', subtitle: 'Si nabad ah ayuu u degay', metric: '07:10 AM' },
+              ],
+            },
+            {
+              tabLabel: 'Ilmaha',
+              headerTitle: 'Xogta Ardayga & Baska',
+              statusBadge: 'ACTIVE',
+              cards: [
+                { title: 'Axmed Cumar', subtitle: 'Fasalka 6aad • Route B-12', metric: 'Bus #04' },
+                { title: 'Subax & Galab', subtitle: 'Qaadis & Soo celin joogto ah', metric: 'Mon–Sat' },
+                { title: 'Xiriirka Dugsiga', subtitle: 'Wac xafiiska gaadiidka', metric: '24/7' },
+              ],
+            },
+          ],
         },
         {
-          tag: 'INCOME & EXPENSE',
-          title: 'Dakhliga & Kharashka Dugsiga',
-          desc: 'La soco dakhliga basaska, kharashka shidaalka, dayactirka, iyo mushaharka iyadoo leh caddeyn & sabab.',
+          id: 'admin',
+          label: 'Maamulka (Org Admin)',
+          badge: 'ORG ADMIN APP',
+          title: 'Bogagga u Soo Baxaya Maamulka (Org Admin)',
+          desc: 'Maamulaha dugsiga ama shirkadda wuxuu gacanta ku hayaa dhammaan basaska, kaamirooyinka AI, digniinaha wadada, iyo dakhliga bas walba.',
+          features: [
+            'Tirada basaska socda & meesha mid walba joogo',
+            'Dakhliga iyo kharashka bas kasta oo toos looga arko mobile-ka',
+            'Digniinaha kaamirooyinka (ADAS, Darawal, & Tirada Dadka)',
+          ],
+          pages: [
+            {
+              tabLabel: 'Basaska',
+              headerTitle: 'Xaaladda Dhammaan Basaska',
+              statusBadge: '18 ONLINE',
+              cards: [
+                { title: 'Bus #01 • Hodan Route', subtitle: '34 Rakaab • GPS Active', metric: '38 km/h' },
+                { title: 'Bus #04 • KM4 Route', subtitle: '22 Arday • Kaamirooyin OK', metric: '32 km/h' },
+                { title: 'Bus #07 • Wadajir', subtitle: '40 Rakaab • Safar Socda', metric: '41 km/h' },
+              ],
+            },
+            {
+              tabLabel: 'Dakhliga',
+              headerTitle: 'Dakhliga Bas Walba (Bishan)',
+              statusBadge: 'PROFIT +74%',
+              cards: [
+                { title: 'Bus #01 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,450 • Kharash $610', metric: '+$1,840' },
+                { title: 'Bus #04 • Dakhli & Faa’iido', subtitle: 'Dakhli $1,980 • Kharash $490', metric: '+$1,490' },
+                { title: 'Bus #07 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,820 • Kharash $720', metric: '+$2,100' },
+              ],
+            },
+            {
+              tabLabel: 'AI Alerts',
+              headerTitle: 'Digniinaha Kaamirooyinka AI',
+              statusBadge: 'SAFE FLEET',
+              cards: [
+                { title: 'Tirinta Rakaabka', subtitle: 'Dhammaan basaska isku mid', metric: '99.2% Sync' },
+                { title: 'Kaamirada ADAS', subtitle: 'Hal digniin oo bareeg kedis ah', metric: 'Bus #09' },
+                { title: 'Ilaalinta Darawalka', subtitle: 'Dhammaan darawalladu way feejigan yihiin', metric: '100% OK' },
+              ],
+            },
+          ],
         },
       ],
-      workflowTitle: 'Sida Dugsigaaga Loogu Xiro 3 Tallaabo',
+    },
+    financeSection: {
+      eyebrow: 'Maamulka Dakhliga Basaska',
+      title: 'Ogoow Bas Walba Waxa Ka Soo Gala & Waxa Ka Baxa',
+      subtitle:
+        'Xoogga waxaan saarnay in maamulku si cad u ogaado lacagta bas walba soo saaro — ha ahaato lacagta ardayda dugsiga ama dakhli kale oo gaadiid — iyo kharashkiisa.',
+      cards: [
+        {
+          tag: 'PER-BUS INCOME',
+          title: 'Dakhliga Bas Kasta (Arday ama Rakaab Kale)',
+          desc: 'Maamulku wuxuu si gaar ah u arkaa bas walba lacagta ka soo gasha bishii ama maalintii, ha ahaato bas qaada arday dugsi ama mid shaqooyin kale qabta.',
+        },
+        {
+          tag: 'FUEL & MAINTENANCE',
+          title: 'Kharashka Shidaalka, Dayactirka & Darawalka',
+          desc: 'Diiwaangeli shidaalka, adeegga dayactirka, iyo kharash kasta adigoo ku xiraya baska gaarka ah si aysan lacagtu isku qasmin.',
+        },
+        {
+          tag: 'NET PROFIT PER BUS',
+          title: 'Faa’iidada Saafiga ah & Warbixinta Maamulka',
+          desc: 'Isbarbardhig basaska midka ugu wax-soo-saarka badan iyo midka kharashka badan, adigoo xitaa la barbar dhigaya tirada dadka kaamiradu tirisay.',
+        },
+      ],
+      ledgerTitle: 'Tusaale: Warbixinta Dakhliga Bas Walba (Live P&L)',
+      ledgerSubtitle: 'Maamulku wuxuu isla markiiba arkaa dakhliga, kharashka, iyo faa’iidada bas kasta.',
+      buses: [
+        {
+          bus: 'Bus #01 (34 Seats)',
+          source: 'Ardayda Dugsiga + Qandaraas',
+          income: '$2,450',
+          expense: '$610',
+          profit: '+$1,840',
+        },
+        {
+          bus: 'Bus #04 (28 Seats)',
+          source: 'Ardayda Dugsiga',
+          income: '$1,980',
+          expense: '$490',
+          profit: '+$1,490',
+        },
+        {
+          bus: 'Bus #07 (45 Seats)',
+          source: 'Rakaab & Safarro Gaar ah',
+          income: '$2,820',
+          expense: '$720',
+          profit: '+$2,100',
+        },
+      ],
+      workflowTitle: 'Sida Nidaamka Loogu Xiro 3 Tallaabo',
       workflowSteps: [
         {
           step: '01',
-          title: 'Rakibidda Qalabka',
-          desc: 'Waxaan basaska ku xirnaa GPS (JT808) iyo kaamirooyinka (JT1078) haddii aad u baahan tahay.',
+          title: 'Rakibidda GPS & Kaamirooyinka AI',
+          desc: 'Waxaan basaskaaga ku rakibnaa GPS iyo kaamirooyinka tirinta dadka, ADAS, iyo ilaalinta darawalka.',
         },
         {
           step: '02',
-          title: 'Diiwaangelinta Dugsiga',
-          desc: 'Waxaan soo gelinaa liiska ardayda, waalidiinta, jidadka basaska, iyo qorshaha lacagaha.',
+          title: 'Dejinta Basaska & Kooxda',
+          desc: 'Waxaan ku xirnaa bas kasta waddadiisa, darawalkiisa, iyo qoondada xisaabaadka maamulka.',
         },
         {
           step: '03',
-          title: 'Bilowga & Tababarka',
-          desc: 'Maamulka, darawallada, iyo waalidiinta ayaa bilaaba isticmaalka app.raadsystems.tech.',
+          title: 'Bilowga & Kormeerka Tooska ah',
+          desc: 'Maamulka, darawallada, iyo waalidiinta ayaa ka bilaaba isticmaalka app.raadsystems.tech & mobile.',
         },
       ],
     },
     contact: {
       eyebrow: 'Nala Soo Xiriir',
-      title: 'Diyaar ma u tahay inaad casriyeyso Dugsigaaga?',
+      title: 'Diyaar ma u tahay inaad casriyeyso Dugsigaaga ama basaskaaga?',
       subtitle:
-        'Nala soo xiriir maanta si aan kuu tusno Demo toos ah ama aan uga wada hadalno baahida dugsigaaga.',
+        'Nala soo xiriir maanta si aan kuu tusno Demo toos ah ama aan uga wada hadalno qalabka kaamirooyinka AI, GPS-ka, iyo nidaamka maamulka basaskaaga.',
       infoTitle: 'Xogta Xafiiska & Xiriirka Tooska ah',
       locationLabel: 'Goobta',
       locationValue: 'Muqdisho, Soomaaliya',
@@ -359,257 +521,441 @@ export const translations: Record<Language, TranslationSchema> = {
       formTitle: 'Dalbo Demo ama Warbixin',
       nameLabel: 'Magacaaga Buuxa',
       namePlaceholder: 'Tusaale: Cabdiraxmaan Maxamed',
-      schoolLabel: 'Magaca Dugsiga / Shirkadda',
-      schoolPlaceholder: 'Tusaale: Al-Nuur Academy',
+      schoolLabel: 'Magaca Dugsiga / Shirkadda Basaska',
+      schoolPlaceholder: 'Tusaale: Al-Nuur Academy ama Shirkadda Gaadiidka',
       phoneLabel: 'Lambarka Telefoonka / WhatsApp',
       phonePlaceholder: '+252 61 ...',
       interestLabel: 'Adeegga aad danaynayso',
       interests: [
-        'Dhammaan RAAD Platform (GPS + Video + Apps + ERP)',
-        'GPS Bus Tracking & Parent App',
-        'Kaamirooyinka Basaska (JT1078 Live Video)',
-        'School ERP & Maamulka Maaliyadda',
+        'Dhammaan RAAD Platform (Kaamirooyinka AI + GPS + Apps + Dakhliga)',
+        'Kaamirooyinka AI (Tirinta Dadka, ADAS & Darawal)',
+        'La Socodka GPS-ka Basaska & App-ka Waalidka/Darawalka',
+        'Xisaabinta Dakhliga & Kharashka Bas Walba',
       ],
       messageLabel: 'Faahfaahin Kooban',
-      messagePlaceholder: 'Tirada basaska ama ardayda dugsigaaga...',
+      messagePlaceholder: 'Tirada basaska ama waxa aad u baahan tahay...',
       sendWhatsapp: 'Ku Dir WhatsApp',
       sendEmail: 'Ku Dir Email',
-      submitOnline: 'Gudbi Codsi',
-      sentSuccess: 'Waad ku mahadsan tahay! Codsigaaga waa la diyaariyay — fadlan ku dhammaystir WhatsApp ama Email haddii aadan toos u dirin.',
+      submitOnline: 'U Dir Shirkadda',
+      sentSuccess:
+        'Mahadsanid! Xogtaada waa la diyaariyay — haddii aadan toos ugu xirnayn server-ka, riix "Ku Dir WhatsApp" si kooxdu isla markiiba u aragto.',
+    },
+    assistant: {
+      prompts: [
+        'Nala soo xiriir 👋',
+        'Waydii Kaamirooyinka AI 🤖',
+        'Xisaabi Dakhliga Bas Walba 💰',
+        'Dalbo Demo Bilaash ah ✨',
+      ],
+      headerTitle: 'Kaaliyaha RAAD (AI Agent)',
+      headerStatus: 'Diyaar u ah inuu ku caawiyo',
+      welcomeMessage:
+        'Salaan! Waxaan ahay kaaliyaha RAAD. Taabo mid ka mid ah su’aalaha hoose si aad u hesho jawaab degdeg ah, ama xogtaada toos ugu dir shirkadda.',
+      quickQuestionsTitle: 'Su’aalaha Diyaarsan (Taabo mid):',
+      faqs: [
+        {
+          id: 'cameras',
+          question: 'Sidee u shaqeeyaan kaamirooyinka casriga ah ee AI?',
+          answer:
+            'Waxaan bixinaa 3 nooc oo kaamirooyin AI ah: (1) Kaamira tirisa dadka/ardayda soo fuula iyo kuwa dega, (2) Kaamira ADAS ah oo ka digta shilalka iyo khataraha waddada, iyo (3) Kaamira ilaalisa feejignaanta darawalka (hurdo ama taleefan).',
+        },
+        {
+          id: 'finance',
+          question: 'Sideen ku ogaan karaa dakhliga bas walba?',
+          answer:
+            'Nidaamka RAAD wuxuu bas kasta u sameeyaa xisaab u gaar ah: wuxuu diiwaangeliyaa dakhliga ka soo gala (ha ahaato arday dugsi ama rakaab kale), kharashka shidaalka & dayactirka, iyo faa’iidada saafiga ah — waxaadna ka arki kartaa app-ka Maamulka.',
+        },
+        {
+          id: 'apps',
+          question: 'Yaa isticmaali kara Mobile App-ka?',
+          answer:
+            'App-ku wuxuu leeyahay bogag u gaar ah 3 qof: Darawalka (liiska safarka & ardayda), Waalidka (meesha basku marayo & ogeysiis), iyo Maamulka / Org Admin (dhammaan basaska, kaamirooyinka & dakhliga).',
+        },
+        {
+          id: 'start',
+          question: 'Sideen u bilaabaa ama Demo u dalbadaa?',
+          answer:
+            'Aad bay u fududahay! Buuxi xogta kooban ee hoose si aad toos ugu soo dirto shirkadda RAAD (ama WhatsApp-keenna +252 61 764 7621), kooxdeenna Muqdisho ayaa isla maanta kugula soo xiriiraysa.',
+        },
+      ],
+      contactPromptTitle: 'Toos ugu dir Shirkadda RAAD',
+      contactPromptDesc: 'Geli magacaaga iyo lambarkaaga si maamulka shirkaddu u helo fariintaada.',
+      openFormBtn: 'La Xiriir Kooxda / Dir Xogtaada',
+      namePlaceholder: 'Magacaaga buuxa',
+      orgPlaceholder: 'Magaca dugsiga ama shirkadda basaska',
+      phonePlaceholder: 'Telefoon / WhatsApp (+252...)',
+      notePlaceholder: 'Tirada basaska ama fariintaada...',
+      submitToSystem: 'U Dir Nidaamka Shirkadda',
+      sendWhatsappBtn: 'Toos ugu Dir WhatsApp',
+      submittedNotice: 'Xogtaada si guul ah ayaa loogu diray nidaamka shirkadda RAAD! Kooxdu way kula soo xiriiri doontaa.',
+      submittedLocalNotice:
+        'Xogtaada waa la diiwaangeliyay! Fadlan riix "Toos ugu Dir WhatsApp" si kooxdu isla ilbiriqsigan u aragto.',
     },
     footer: {
       tagline:
-        'Nidaamka casriga ah ee la socodka basaska dugsiyada, fiidiyowga tooska ah, iyo maamulka maaliyadda dugsiyada.',
+        'Nidaamka casriga ah ee la socodka GPS-ka basaska, kaamirooyinka AI, mobile apps-ka, iyo xisaabinta dakhliga bas walba.',
       platformTitle: 'Nidaamka',
       companyTitle: 'Xiriirka',
-      connectTitle: 'Degdeg u Gal',
       rights: 'Dhammaan xuquuqdu way dhowran tahay.',
-      builtFor: 'Loo dhisay dugsiyada & gaadiidka Soomaaliya.',
+      builtFor: 'Loo dhisay dugsiyada & shirkadaha basaska Soomaaliya.',
     },
   },
   en: {
     nav: {
       platform: 'Platform',
-      showcase: '3D Showcase',
+      cameras: 'AI Cameras & GPS',
       apps: 'Mobile Apps',
-      erp: 'School ERP',
+      finance: 'Bus Finance',
       contact: 'Contact',
       login: 'Client Login',
       demo: 'Request Demo',
     },
     hero: {
       badge: 'RAAD Platform • Mogadishu, Somalia',
-      titleStart: 'Intelligent ',
-      titleHighlight: 'School Bus Tracking',
-      titleEnd: ' & Complete School ERP',
+      titleStart: 'Smart ',
+      titleHighlight: 'Bus Fleet, AI Cameras',
+      titleEnd: ' & Per-Bus Finance',
       subtitle:
-        'One unified platform combining real-time GPS telematics (JT808), live onboard video (JT1078), Parent & Driver mobile apps, and School ERP & Finance.',
+        'One unified platform combining real-time GPS tracking across all buses, intelligent AI cameras (passenger counting, ADAS collision warning, driver monitoring), Driver/Parent/Admin mobile apps, and exact income tracking for every bus.',
       ctaPrimary: 'Request a Live Demo',
       ctaSecondary: 'Open Dashboard',
-      liveLabel: 'Live Stream • 3D Telematics',
-      liveDesc: 'Monitor vehicle coordinates, speed telemetry, and onboard video feeds in real time.',
+      liveLabel: 'Live Operations • RAAD Platform',
+      liveDesc: 'Track every bus location, AI safety alerts, and passenger counts in real time.',
       telemetry: {
-        gps: 'Live JT808 GPS',
-        video: 'JT1078 Live Video',
-        apps: 'Parent & Driver Apps',
-        erp: 'School ERP & Finance',
+        gps: 'All-Bus Live GPS',
+        video: 'AI Cameras & ADAS',
+        apps: 'Driver • Parent • Admin',
+        finance: 'Per-Bus Income',
       },
       metrics: [
-        { value: 'JT808 / JT1078', label: 'Industrial Telematics & Video' },
-        { value: '24/7', label: 'Real-Time Tracking & Alerts' },
-        { value: '4-in-1', label: 'Web, Mobile, GPS & ERP Unified' },
+        { value: 'AI Cameras', label: 'People Count, ADAS & Driver Safety' },
+        { value: 'Live GPS', label: 'Every Bus Location 24/7' },
+        { value: 'Per-Bus P&L', label: 'Revenue & Cost per Vehicle' },
       ],
     },
     pillars: {
       eyebrow: 'Core Capabilities',
-      title: 'Everything Your School & Fleet Operations Need',
+      title: 'Smart AI Vision & GPS Built for Every School & Bus Fleet',
       subtitle:
-        'Built for schools and student transportation operators who demand safety, operational visibility, and financial accuracy.',
+        'Give management complete visibility into passenger counts, road safety, driver alertness, and exact per-bus profitability.',
       items: [
         {
+          id: 'counting',
+          tag: '01 • AI PASSENGER COUNT',
+          title: 'AI People & Student Counting Camera',
+          desc: 'Smart door-mounted AI camera automatically counts every student or passenger boarding and exiting the bus in real time.',
+          bullets: [
+            'Accurate live count of passengers entering & exiting',
+            'Cross-check onboard headcount against bus revenue',
+            'Zero-left-behind end-of-trip safety verification',
+          ],
+        },
+        {
+          id: 'adas',
+          tag: '02 • ADAS ROAD SAFETY',
+          title: 'ADAS Road & Collision Detection Camera',
+          desc: 'Forward-facing AI vision monitors traffic ahead, warns of imminent collisions, and records road incidents automatically.',
+          bullets: [
+            'Forward collision & sudden-braking alerts',
+            'Lane departure and unsafe distance monitoring',
+            'Automatic incident video evidence for road events',
+          ],
+        },
+        {
+          id: 'dms',
+          tag: '03 • DRIVER MONITORING',
+          title: 'AI Driver Monitoring Camera',
+          desc: 'In-cabin AI camera monitors driver attentiveness throughout every trip to keep students and passengers safe.',
+          bullets: [
+            'Drowsiness, fatigue, and eye-closure detection',
+            'Phone usage and distraction alerts in real time',
+            'Per-driver safety score and behavior history',
+          ],
+        },
+        {
           id: 'gps',
-          tag: '01 • TELEMATICS',
-          title: 'Real-Time GPS Bus Tracking (JT808)',
-          desc: 'Track every school bus live on the map with speed telemetry, route adherence, geofence alerts, and trip playback.',
+          tag: '04 • LIVE FLEET GPS',
+          title: 'Live GPS Tracking for Every Bus',
+          desc: 'See where every single bus in your fleet is right now on one live map with speed, route progress, and stop ETAs.',
           bullets: [
-            'Sub-second WebSocket map updates',
-            'Speeding, idle, and route-deviation alerts',
-            'Full trip history and stop verification',
-          ],
-        },
-        {
-          id: 'video',
-          tag: '02 • LIVE VIDEO',
-          title: 'Live Onboard Bus Cameras (JT1078)',
-          desc: 'Stream live interior and road-facing camera feeds or review recorded footage directly from the admin control room.',
-          bullets: [
-            'Multi-channel MDVR camera feeds per bus',
-            'On-demand live relay & historical playback',
-            'Role-scoped security & organization isolation',
-          ],
-        },
-        {
-          id: 'apps',
-          tag: '03 • MOBILE APPS',
-          title: 'Parent & Driver Mobile Apps',
-          desc: 'Keep parents informed with instant arrival and boarding alerts while empowering drivers with clear digital trip manifests.',
-          bullets: [
-            'Instant push alerts: "Bus arriving in 3 minutes"',
-            'Student boarding & drop-off confirmation',
-            'Ordered route stops & live driver manifest',
-          ],
-        },
-        {
-          id: 'erp',
-          tag: '04 • SCHOOL ERP',
-          title: 'School ERP & Finance Management',
-          desc: 'Manage student enrollment, classes, fee plans, invoices, partial payments, and per-bus income & expenses in one system.',
-          bullets: [
-            'Automated student fee plans & invoicing',
-            'Per-bus transport revenue & fuel/maintenance expenses',
-            'Exact decimal accounting & balance tracking',
+            'All active buses displayed together on one live map',
+            'Speeding, route deviation, and geofence alerts',
+            'Complete daily trip logs and distance reports',
           ],
         },
       ],
     },
-    showcase3d: {
-      eyebrow: 'Interactive 3D Preview',
-      title: 'Explore Every Layer of the RAAD Platform',
+    camerasSection: {
+      eyebrow: 'Platform Preview',
+      title: 'See How Smart AI Cameras & Live GPS Work Together',
       subtitle:
-        'Switch between modules below to inspect how RAAD unites fleet hardware, mobile apps, and school finance.',
+        'Select each module below to inspect the animated 3D camera sensors and live multi-bus GPS map.',
       tabs: [
         {
+          id: 'counting',
+          label: 'People Counting (AI)',
+          badge: 'AI PASSENGER COUNTER',
+          headline: 'Know exactly how many people are on every bus at all times',
+          summary:
+            'Our AI doorway camera counts passengers entering and exiting automatically so administrators always have verified headcounts.',
+          stats: [
+            { label: 'Onboard Now', value: '34 Passengers' },
+            { label: 'Boarded / Exited', value: '+42 / -8' },
+            { label: 'AI Accuracy', value: '99.2% Live' },
+          ],
+        },
+        {
+          id: 'adas',
+          label: 'ADAS Road Camera',
+          badge: 'ADAS COLLISION GUARD',
+          headline: 'Prevent accidents and detect road incidents early',
+          summary:
+            'Forward ADAS vision measures distance to vehicles ahead, tracks road lanes, and triggers instant alerts before accidents happen.',
+          stats: [
+            { label: 'Headway Distance', value: '18.4m Safe' },
+            { label: 'Lane Status', value: 'Centered' },
+            { label: 'Road Events', value: 'Auto-Clipped' },
+          ],
+        },
+        {
+          id: 'dms',
+          label: 'Driver Monitoring',
+          badge: 'DRIVER SAFETY AI',
+          headline: 'Protect passengers by keeping drivers alert on every trip',
+          summary:
+            'Detects driver fatigue, drowsiness, phone use, or distraction and alerts both the cab and fleet management immediately.',
+          stats: [
+            { label: 'Alertness Score', value: '98% Focused' },
+            { label: 'Distractions', value: '0 Alerts' },
+            { label: 'Status', value: 'Active Monitor' },
+          ],
+        },
+        {
           id: 'gps',
-          label: 'GPS Tracking (JT808)',
-          badge: 'LIVE MAP • MOGADISHU',
-          headline: 'Real-time visibility across every active school bus',
+          label: 'All-Bus GPS Map',
+          badge: 'LIVE FLEET MAP',
+          headline: 'Track where every bus in your fleet is in real time',
           summary:
-            'Monitor your entire fleet on one map. Spot delays early, confirm stop arrivals, and keep parents updated automatically.',
+            'Dispatchers and school admins monitor every vehicle on one unified map with live speed, assigned driver, and arrival times.',
           stats: [
-            { label: 'Active Fleet', value: '24 / 24 Online' },
-            { label: 'Avg Speed', value: '38 km/h' },
-            { label: 'Sync Latency', value: '< 1.2s Live' },
-          ],
-        },
-        {
-          id: 'video',
-          label: 'Live Video (JT1078)',
-          badge: '4CH MDVR • ENCRYPTED',
-          headline: 'Onboard video surveillance built for student safety',
-          summary:
-            'Connect JT1078 MDVR terminals to stream live video into your control center and replay incidents whenever needed.',
-          stats: [
-            { label: 'Bus Channels', value: '4 HD Cameras' },
-            { label: 'Protocol', value: 'JT/T 1078 Relay' },
-            { label: 'Retention', value: 'Live + Playback' },
-          ],
-        },
-        {
-          id: 'apps',
-          label: 'Parent & Driver Apps',
-          badge: 'ANDROID & IOS',
-          headline: 'Seamless coordination between school, driver, and parents',
-          summary:
-            'Parents see live bus ETA and boarding timestamps on their phone, while drivers check off stops in one tap.',
-          stats: [
-            { label: 'Parent Alerts', value: 'Instant Push' },
-            { label: 'Student Status', value: 'Boarded / Dropped' },
-            { label: 'Driver Flow', value: 'Digital Manifest' },
-          ],
-        },
-        {
-          id: 'erp',
-          label: 'School ERP & Finance',
-          badge: 'DECIMAL PRECISION',
-          headline: 'Student records, invoicing, and transport P&L in one ledger',
-          summary:
-            'Replace spreadsheets with structured student records, fee plans, partial payments, and organization income/expense analytics.',
-          stats: [
-            { label: 'Monthly Collection', value: '94.6% Paid' },
-            { label: 'Bus Analytics', value: 'Per-Bus P&L' },
-            { label: 'Expense Tracking', value: 'Fuel & Maint.' },
+            { label: 'Active Fleet', value: '18 / 20 Active' },
+            { label: 'Avg Speed', value: '36 km/h' },
+            { label: 'Location Sync', value: 'Live Updates' },
           ],
         },
       ],
     },
     appsSection: {
-      eyebrow: 'Mobile Ecosystem',
-      title: 'Dedicated Experiences for Parents & Drivers',
+      eyebrow: '3D Mobile Experience',
+      title: 'Inside the RAAD Mobile App: Driver, Parent & Org Admin',
       subtitle:
-        'Designed for low-bandwidth mobile networks with bilingual Somali & English support and instant notifications.',
-      parentCard: {
-        badge: 'PARENT VIEW',
-        title: 'Peace of Mind Every Morning',
-        desc: 'Track your child’s bus live on the map, receive arrival alerts before pickup, and confirm safe arrival at school.',
-        features: [
-          'Live bus map & real-time arrival countdown',
-          'Instant boarding & drop-off notifications',
-          'View student fee invoices & payment history',
-        ],
-        mockStatus: 'Bus #04 • Maka Al-Mukarama Rd',
-        mockEta: 'Arriving at your stop in 3 mins',
-        mockNotice: 'Ahmed Omar boarded the bus • 06:42 AM',
-      },
-      driverCard: {
-        badge: 'DRIVER VIEW',
-        title: 'Focused, Tap-Simple Workflow',
-        desc: 'Drivers follow a clear ordered stop list, mark student boarding in one tap, and trigger trip milestones effortlessly.',
-        features: [
-          'Ordered pickup & drop-off stop manifest',
-          'One-tap student boarding verification',
-          'Start / End Trip & emergency dispatch alerts',
-        ],
-        mockTrip: 'Morning Run • Route B-12',
-        mockBoarded: '18 / 20 Students Boarded',
-        mockNextStop: 'Next Stop: KM4 Junction (400m)',
-      },
-    },
-    erpSection: {
-      eyebrow: 'School ERP & Finance',
-      title: 'School Administration & Finance Without Spreadsheets',
-      subtitle:
-        'RAAD connects transportation operations directly to student billing, fee plans, and financial reporting.',
-      cards: [
+        'Explore the interactive 3D phone screens to see the exact pages available for Drivers, Parents, and Organization Admins.',
+      roles: [
         {
-          tag: 'STUDENTS & CLASSES',
-          title: 'Student & Guardian Directory',
-          desc: 'Maintain complete student profiles, grade assignments, guardian contacts, and assigned bus routes.',
+          id: 'driver',
+          label: 'Driver',
+          badge: 'DRIVER APP',
+          title: 'Screens Built for the Driver',
+          desc: 'Drivers view their active trip route, upcoming stops, student/passenger check-in list, and live AI camera & GPS status.',
+          features: [
+            'One-tap Start & End Trip controls',
+            'Ordered stop list with expected passenger count',
+            'Quick boarding & drop-off confirmation',
+          ],
+          pages: [
+            {
+              tabLabel: 'Trip',
+              headerTitle: 'Morning Trip • Bus #04',
+              statusBadge: 'ACTIVE',
+              cards: [
+                { title: 'Next Stop: KM4', subtitle: '400m • 2 mins away', metric: '6 Students' },
+                { title: 'Total Onboard', subtitle: 'AI Counter + Manifest', metric: '22 / 24' },
+                { title: 'Route B-12', subtitle: 'Hodan -> Campus', metric: 'On Time' },
+              ],
+            },
+            {
+              tabLabel: 'Manifest',
+              headerTitle: 'Boarding List • KM4',
+              statusBadge: 'CHECK-IN',
+              cards: [
+                { title: 'Ahmed Omar', subtitle: 'Parent: Omar Ali', metric: 'Boarded ✓' },
+                { title: 'Halima Hassan', subtitle: 'Parent: Hassan Nur', metric: 'Boarded ✓' },
+                { title: 'Abdiqani Mohamed', subtitle: 'Taleex Stop', metric: 'Waiting' },
+              ],
+            },
+            {
+              tabLabel: 'Safety',
+              headerTitle: 'Onboard Bus Sensors',
+              statusBadge: 'ONLINE',
+              cards: [
+                { title: 'Live GPS', subtitle: 'Maka Al-Mukarama Rd', metric: '38 km/h' },
+                { title: 'ADAS & Driver AI', subtitle: 'All systems normal', metric: 'Active' },
+                { title: 'People Counter', subtitle: 'Doorway AI Sensor', metric: '22 Inside' },
+              ],
+            },
+          ],
         },
         {
-          tag: 'INVOICING & FEES',
-          title: 'Fee Plans, Invoices & Receipts',
-          desc: 'Generate recurring tuition or transport invoices, record full or partial payments, and track outstanding balances.',
+          id: 'parent',
+          label: 'Parent',
+          badge: 'PARENT APP',
+          title: 'Screens Built for Parents',
+          desc: 'Parents watch their child’s bus live on the map, receive instant boarding & arrival notifications, and review trip history.',
+          features: [
+            'Live bus map with arrival countdown',
+            'Instant boarding & drop-off push alerts',
+            'Daily morning & afternoon trip history',
+          ],
+          pages: [
+            {
+              tabLabel: 'Live Map',
+              headerTitle: 'Bus #04 • Live Location',
+              statusBadge: '3 MIN ETA',
+              cards: [
+                { title: 'Maka Al-Mukarama Rd', subtitle: 'Approaching pickup stop', metric: '35 km/h' },
+                { title: 'Ahmed Omar', subtitle: 'Boarded at 06:42 AM', metric: 'Onboard' },
+                { title: 'Driver: Mohamed', subtitle: 'ADAS Safety: Normal', metric: 'Verified' },
+              ],
+            },
+            {
+              tabLabel: 'Alerts',
+              headerTitle: 'Real-Time Notifications',
+              statusBadge: 'LIVE ALERTS',
+              cards: [
+                { title: 'Bus Approaching Stop', subtitle: 'Arriving in 2 minutes', metric: '06:39 AM' },
+                { title: 'Child Boarded Safely', subtitle: 'Verified by driver & camera', metric: '06:42 AM' },
+                { title: 'Arrived at School', subtitle: 'Dropped off safely', metric: '07:10 AM' },
+              ],
+            },
+            {
+              tabLabel: 'Student',
+              headerTitle: 'Student & Bus Profile',
+              statusBadge: 'ACTIVE',
+              cards: [
+                { title: 'Ahmed Omar', subtitle: 'Grade 6 • Route B-12', metric: 'Bus #04' },
+                { title: 'Pickup Schedule', subtitle: 'Morning & Afternoon runs', metric: 'Mon–Sat' },
+                { title: 'School Transport Desk', subtitle: 'Direct support access', metric: '24/7' },
+              ],
+            },
+          ],
         },
         {
-          tag: 'INCOME & EXPENSE',
-          title: 'Organization Income & Expenses',
-          desc: 'Log fuel, vehicle maintenance, and operational expenses linked to specific buses for crystal-clear profitability.',
+          id: 'admin',
+          label: 'Org Admin',
+          badge: 'ORG ADMIN APP',
+          title: 'Screens Built for Org Admins',
+          desc: 'School directors and fleet owners monitor every bus, view AI camera safety alerts, and inspect per-bus revenue & profit on the go.',
+          features: [
+            'Live overview of all active buses & routes',
+            'Per-bus income, expenses & net profit on mobile',
+            'Instant AI camera alerts (ADAS, Driver & Headcount)',
+          ],
+          pages: [
+            {
+              tabLabel: 'Fleet',
+              headerTitle: 'All Active Buses',
+              statusBadge: '18 ONLINE',
+              cards: [
+                { title: 'Bus #01 • Hodan Route', subtitle: '34 Passengers • GPS Live', metric: '38 km/h' },
+                { title: 'Bus #04 • KM4 Route', subtitle: '22 Students • Cameras OK', metric: '32 km/h' },
+                { title: 'Bus #07 • Wadajir', subtitle: '40 Passengers • In Transit', metric: '41 km/h' },
+              ],
+            },
+            {
+              tabLabel: 'Revenue',
+              headerTitle: 'Per-Bus Revenue (This Month)',
+              statusBadge: 'PROFIT +74%',
+              cards: [
+                { title: 'Bus #01 • Net Profit', subtitle: 'Income $2,450 • Cost $610', metric: '+$1,840' },
+                { title: 'Bus #04 • Net Profit', subtitle: 'Income $1,980 • Cost $490', metric: '+$1,490' },
+                { title: 'Bus #07 • Net Profit', subtitle: 'Income $2,820 • Cost $720', metric: '+$2,100' },
+              ],
+            },
+            {
+              tabLabel: 'AI Alerts',
+              headerTitle: 'AI Camera Safety Feed',
+              statusBadge: 'SAFE FLEET',
+              cards: [
+                { title: 'Passenger Counting', subtitle: 'All buses synchronized', metric: '99.2% Sync' },
+                { title: 'ADAS Road Camera', subtitle: '1 sudden-brake alert logged', metric: 'Bus #09' },
+                { title: 'Driver Monitoring', subtitle: 'All drivers alert & focused', metric: '100% OK' },
+              ],
+            },
+          ],
         },
       ],
-      workflowTitle: 'Go Live in 3 Simple Steps',
+    },
+    financeSection: {
+      eyebrow: 'Per-Bus Financial Control',
+      title: 'Know Exactly What Every Bus Earns & Spends',
+      subtitle:
+        'Management gets complete financial clarity per vehicle — whether income comes from school students, private contracts, or other transport revenue.',
+      cards: [
+        {
+          tag: 'PER-BUS INCOME',
+          title: 'Track Revenue Generated by Every Bus',
+          desc: 'See how much money each individual bus brings in daily or monthly—whether from school transport fees or other passenger income.',
+        },
+        {
+          tag: 'FUEL & MAINTENANCE',
+          title: 'Bus-Specific Expenses & Upkeep',
+          desc: 'Log fuel, repairs, tires, and driver costs directly against each bus so management knows true operating costs.',
+        },
+        {
+          tag: 'NET PROFIT PER BUS',
+          title: 'Real-Time Profitability & Headcount Match',
+          desc: 'Compare every bus side-by-side by net profit and match collected income against AI passenger counts.',
+        },
+      ],
+      ledgerTitle: 'Example: Per-Bus Income & Profit Breakdown',
+      ledgerSubtitle: 'Management sees income, expenses, and net profit for each individual bus at a glance.',
+      buses: [
+        {
+          bus: 'Bus #01 (34 Seats)',
+          source: 'School Students + Contract',
+          income: '$2,450',
+          expense: '$610',
+          profit: '+$1,840',
+        },
+        {
+          bus: 'Bus #04 (28 Seats)',
+          source: 'School Students',
+          income: '$1,980',
+          expense: '$490',
+          profit: '+$1,490',
+        },
+        {
+          bus: 'Bus #07 (45 Seats)',
+          source: 'Shuttle & Other Income',
+          income: '$2,820',
+          expense: '$720',
+          profit: '+$2,100',
+        },
+      ],
+      workflowTitle: 'Get Started in 3 Simple Steps',
       workflowSteps: [
         {
           step: '01',
-          title: 'Hardware & GPS Setup',
-          desc: 'We configure JT808 GPS trackers and JT1078 onboard cameras on your school buses.',
+          title: 'Install GPS & Smart AI Cameras',
+          desc: 'We equip your buses with GPS trackers plus People Counting, ADAS, and Driver Monitoring cameras.',
         },
         {
           step: '02',
-          title: 'School Data Onboarding',
-          desc: 'We import your students, guardians, routes, classes, and fee structures.',
+          title: 'Configure Fleet & Bus Accounts',
+          desc: 'We set up your buses, routes, drivers, and per-bus income/expense tracking.',
         },
         {
           step: '03',
-          title: 'Launch & Training',
-          desc: 'Your admins, drivers, and parents go live on app.raadsystems.tech and mobile.',
+          title: 'Go Live on Web & Mobile',
+          desc: 'Admins, drivers, and parents start operating live on app.raadsystems.tech and mobile.',
         },
       ],
     },
     contact: {
       eyebrow: 'Get in Touch',
-      title: 'Ready to Transform Your School Operations?',
+      title: 'Ready to Modernize Your School or Bus Fleet?',
       subtitle:
-        'Contact our Mogadishu team today for a live product walkthrough, hardware consultation, or custom quote.',
+        'Contact our Mogadishu team today for a live demo of our AI cameras, all-bus GPS tracking, mobile apps, and per-bus financial tracking.',
       infoTitle: 'Direct Contact & Office Details',
       locationLabel: 'Location',
       locationValue: 'Mogadishu, Somalia',
@@ -620,32 +966,83 @@ export const translations: Record<Language, TranslationSchema> = {
       formTitle: 'Request a Demo or Quote',
       nameLabel: 'Full Name',
       namePlaceholder: 'e.g. Abdirahman Mohamed',
-      schoolLabel: 'School / Organization Name',
-      schoolPlaceholder: 'e.g. Al-Noor Academy',
+      schoolLabel: 'School / Bus Company Name',
+      schoolPlaceholder: 'e.g. Al-Noor Academy or City Transport',
       phoneLabel: 'Phone / WhatsApp Number',
       phonePlaceholder: '+252 61 ...',
       interestLabel: 'Area of Interest',
       interests: [
-        'Full RAAD Platform (GPS + Video + Apps + ERP)',
-        'GPS Bus Tracking & Parent App',
-        'Onboard Bus Cameras (JT1078 Live Video)',
-        'School ERP & Finance Module',
+        'Full RAAD Platform (AI Cameras + GPS + Apps + Bus Finance)',
+        'Smart AI Cameras (People Count, ADAS & Driver Safety)',
+        'All-Bus GPS Tracking & Mobile Apps',
+        'Per-Bus Revenue & Expense Tracking',
       ],
       messageLabel: 'Project Details',
-      messagePlaceholder: 'Number of buses, students, or questions...',
+      messagePlaceholder: 'Number of buses or what you need...',
       sendWhatsapp: 'Send via WhatsApp',
       sendEmail: 'Send via Email',
-      submitOnline: 'Submit Request',
-      sentSuccess: 'Thank you! Your inquiry is ready — send directly via WhatsApp or Email below for an immediate response.',
+      submitOnline: 'Send to RAAD System',
+      sentSuccess:
+        'Thank you! Your request is ready — click "Send via WhatsApp" if direct system sync is not enabled yet so our team sees it immediately.',
+    },
+    assistant: {
+      prompts: [
+        'Chat with us 👋',
+        'Ask about AI Cameras 🤖',
+        'Track Per-Bus Income 💰',
+        'Request a Free Demo ✨',
+      ],
+      headerTitle: 'RAAD Assistant (AI Agent)',
+      headerStatus: 'Online & Ready to Help',
+      welcomeMessage:
+        'Hello! I am the RAAD AI Assistant. Tap any question below for an instant answer, or send your details directly to our team.',
+      quickQuestionsTitle: 'Quick Questions (Tap one):',
+      faqs: [
+        {
+          id: 'cameras',
+          question: 'How do your smart AI cameras work?',
+          answer:
+            'RAAD provides 3 smart AI cameras: (1) People Counting camera for students/passengers entering and exiting, (2) ADAS road camera for collision warnings and road events, and (3) Driver Monitoring camera for drowsiness & distraction alerts.',
+        },
+        {
+          id: 'finance',
+          question: 'How do I track revenue for each bus?',
+          answer:
+            'Every bus has its own financial ledger: track all incoming revenue (whether from school students or other transport income), fuel & maintenance costs, and net profit directly from the Org Admin app.',
+        },
+        {
+          id: 'apps',
+          question: 'Who gets access to the mobile app?',
+          answer:
+            'The RAAD app adapts to 3 roles: Driver (trips, stops & passenger list), Parent (live bus map & boarding alerts), and Org Admin (all buses, AI camera alerts & per-bus revenue).',
+        },
+        {
+          id: 'start',
+          question: 'How do I book a live demo or get pricing?',
+          answer:
+            'Fill in your name, school/fleet name, and phone number below to send directly to RAAD, or tap WhatsApp (+252 61 764 7621) to reach our Mogadishu team right now.',
+        },
+      ],
+      contactPromptTitle: 'Send Directly to RAAD Team',
+      contactPromptDesc: 'Enter your contact details so our team sees your inquiry and reaches out.',
+      openFormBtn: 'Contact RAAD / Send Details',
+      namePlaceholder: 'Your full name',
+      orgPlaceholder: 'School or bus company name',
+      phonePlaceholder: 'Phone / WhatsApp (+252...)',
+      notePlaceholder: 'Number of buses or message...',
+      submitToSystem: 'Send to RAAD System',
+      sendWhatsappBtn: 'Send via WhatsApp',
+      submittedNotice: 'Your inquiry has been sent to the RAAD system! Our team will contact you shortly.',
+      submittedLocalNotice:
+        'Details captured! Tap "Send via WhatsApp" below so our team receives it immediately.',
     },
     footer: {
       tagline:
-        'Next-generation school bus GPS tracking, live video monitoring, mobile apps, and School ERP & Finance.',
+        'Modern fleet platform for live all-bus GPS tracking, smart AI cameras, mobile apps, and per-bus revenue management.',
       platformTitle: 'Platform',
       companyTitle: 'Contact',
-      connectTitle: 'Quick Access',
       rights: 'All rights reserved.',
-      builtFor: 'Built for schools and fleet operators in Somalia & beyond.',
+      builtFor: 'Built for schools and bus fleets in Somalia & beyond.',
     },
   },
 };

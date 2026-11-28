@@ -11,16 +11,15 @@ export function Navbar() {
 
   const navLinks = [
     { href: '#platform', label: t.nav.platform },
-    { href: '#showcase', label: t.nav.showcase },
+    { href: '#cameras', label: t.nav.cameras },
     { href: '#apps', label: t.nav.apps },
-    { href: '#erp', label: t.nav.erp },
+    { href: '#finance', label: t.nav.finance },
     { href: '#contact', label: t.nav.contact },
   ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#070b14]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand */}
         <a href="#top" className="group flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1e63ff]/30 bg-slate-900/90 p-1.5 shadow-lg shadow-[#1e63ff]/15 transition group-hover:scale-105">
             <img src={logoRaad} alt="RAAD Logo" className="h-full w-full object-contain" />
@@ -36,7 +35,6 @@ export function Navbar() {
           </div>
         </a>
 
-        {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 lg:flex">
           {navLinks.map((item) => (
             <a
@@ -49,9 +47,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Actions */}
         <div className="hidden items-center gap-3 lg:flex">
-          {/* Language Switcher */}
           <div
             className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1"
             role="group"
@@ -100,7 +96,6 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile menu button */}
         <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
@@ -120,7 +115,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-slate-800 bg-[#070b14]/95 px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3">
