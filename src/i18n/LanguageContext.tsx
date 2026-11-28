@@ -14,9 +14,9 @@ const STORAGE_KEY = 'raad_website_lang';
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'so';
+    if (typeof window === 'undefined') return 'en';
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'en' || saved === 'so' ? saved : 'so';
+    return saved === 'so' || saved === 'en' ? saved : 'en';
   });
 
   const setLang = (next: Language) => {
@@ -26,7 +26,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const toggleLang = () => setLang(lang === 'so' ? 'en' : 'so');
+  const toggleLang = () => setLang(lang === 'en' ? 'so' : 'en');
 
   useEffect(() => {
     document.documentElement.lang = lang;

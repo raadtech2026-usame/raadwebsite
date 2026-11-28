@@ -51,7 +51,7 @@ export interface TranslationSchema {
     title: string;
     subtitle: string;
     tabs: Array<{
-      id: 'counting' | 'adas' | 'dms' | 'gps';
+      id: 'counting' | 'safety' | 'intercom' | 'gps';
       label: string;
       badge: string;
       headline: string;
@@ -155,451 +155,6 @@ export interface TranslationSchema {
 }
 
 export const translations: Record<Language, TranslationSchema> = {
-  so: {
-    nav: {
-      platform: 'Nidaamka',
-      cameras: 'Kaamirooyinka & GPS',
-      apps: 'Mobile Apps',
-      finance: 'Dakhliga Basaska',
-      contact: 'La Xiriir',
-      login: 'Gal Nidaamka',
-      demo: 'Dalbo Demo',
-    },
-    hero: {
-      badge: 'RAAD Platform • Muqdisho, Soomaaliya',
-      titleStart: 'Maamulka Casriga ah ee ',
-      titleHighlight: 'Basaska & Kaamirooyinka AI',
-      titleEnd: ' + Xisaabinta Dakhliga',
-      subtitle:
-        'Hal nidaam oo buuxa oo isku xira GPS-ka dhammaan basaska halka ay kala joogaan, kaamirooyinka casriga ah (tirinta dadka, ka hortagga shilalka ADAS, ilaalinta darawalka), App-yada Darawalka, Waalidka & Maamulka, iyo ogaanshaha dakhliga ka soo gala bas walba.',
-      ctaPrimary: 'Dalbo Demo Bilaash ah',
-      ctaSecondary: 'Gal Dashboard-ka',
-      liveLabel: 'Kormeer Toos ah • Nidaamka RAAD',
-      liveDesc: 'La soco meesha bas walba marayo, kaamirooyinka AI, iyo tirada rakaabka ilbiriqsi kasta.',
-      telemetry: {
-        gps: 'GPS-ka Dhammaan Basaska',
-        video: 'Kaamirooyin AI & ADAS',
-        apps: 'Driver • Parent • Admin',
-        finance: 'Dakhliga Bas Walba',
-      },
-      metrics: [
-        { value: 'AI Cameras', label: 'Tirinta Dadka, ADAS & Darawalka' },
-        { value: 'Live GPS', label: 'Meesha Bas Walba Marayo 24/7' },
-        { value: 'Per-Bus P&L', label: 'Dakhliga & Kharashka Bas Kasta' },
-      ],
-    },
-    pillars: {
-      eyebrow: 'Awoodaha Nidaamka RAAD',
-      title: 'Teknoolajiyad Casri ah oo Ilaalisa Badqabka & Dakhliga Basaskaaga',
-      subtitle:
-        'Waxaa loo dhisay dugsiyada iyo shirkadaha basaska si maamulku u helo xog dhab ah oo ku saabsan badqabka, dhaqdhaqaaqa, iyo lacagta bas walba.',
-      items: [
-        {
-          id: 'counting',
-          tag: '01 • AI PASSENGER COUNT',
-          title: 'Kaamirada Tirisa Dadka / Ardayda',
-          desc: 'Kaamiro AI ah oo si toos ah u tirisa qof kasta oo baska soo fuula ama ka dega albaabka, iyadoo diiwaangelinaysa tirada saxda ah ee saaran.',
-          bullets: [
-            'Tirinta tooska ah ee rakaabka ama ardayda soo gala & kuwa baxa',
-            'Isbarbardhigga tirada dadka raacay & lacagta soo xarootay',
-            'Digniin haddii qof ku haro baska dhammaadka safarka',
-          ],
-        },
-        {
-          id: 'adas',
-          tag: '02 • ADAS ROAD SAFETY',
-          title: 'Kaamirada ADAS ee Wadada & Shilalka',
-          desc: 'Kaamiro horay u jeedda oo akhrida waddada, ogaata halista shilalka ka hor intaysan dhicin, kana digta u dhowaanshaha baabuurta kale.',
-          bullets: [
-            'Digniin degdeg ah haddii baabuurka hore si kedis ah u istaago',
-            'Ogaanshaha ka-bixidda haadka waddada (Lane Departure)',
-            'Kaydinta dhacdooyinka waddada iyo caddeymaha shilalka',
-          ],
-        },
-        {
-          id: 'dms',
-          tag: '03 • DRIVER MONITORING',
-          title: 'Kaamirada Ilaalisa Darawalka',
-          desc: 'Kaamiro AI ah oo la socota feejignaanta darawalka inta uu gaariga kaxaynayo si loo ilaaliyo nolosha ardayda iyo rakaabka.',
-          bullets: [
-            'Ogaanshaha hurdada, daalka, iyo indho-is-qabsiga darawalka',
-            'Digniin marka darawalku taleefan ku hadlo ama jeesto',
-            'Warbixinta hab-dhaqanka wadista darawal kasta',
-          ],
-        },
-        {
-          id: 'gps',
-          tag: '04 • LIVE FLEET GPS',
-          title: 'La Socodka GPS-ka Dhammaan Basaska',
-          desc: 'Arag khariidad nool oo muujinaysa halka ay kala joogaan dhammaan basaskaaga, xawaaraha, joogsiyada, iyo waqtiga ay gaarayaan.',
-          bullets: [
-            'Dhammaan basaska hal khariidad gudaheed (Live Fleet Map)',
-            'Digniinno xawaare-dhaaf ah iyo ka-leexasho jidka ah',
-            'Taariikhda safarrada maalin kasta & masaafada la jaray',
-          ],
-        },
-      ],
-    },
-    camerasSection: {
-      eyebrow: 'Kormeerka Nidaamka',
-      title: 'Arag Sida Kaamirooyinka AI & GPS-ka u Shaqeeyaan',
-      subtitle:
-        'Dooro qayb kasta oo hoose si aad u aragto muuqaalka 3D iyo xogta tooska ah ee kaamirooyinka casriga ah iyo khariidadda basaska.',
-      tabs: [
-        {
-          id: 'counting',
-          label: 'Tirinta Dadka (AI)',
-          badge: 'AI PASSENGER COUNTER',
-          headline: 'Ogoow tirada saxda ah ee saaran bas walba waqti kasta',
-          summary:
-            'Kaamirada saaran albaabka baska waxay si otomaatig ah u tirisaa ardayda iyo rakaabka soo fuula ama ka dega, taasoo ka hortagta khalad iyo lunsasho.',
-          stats: [
-            { label: 'Saaran Hadda', value: '34 Rakaab' },
-            { label: 'Soo Fuulay / Degay', value: '+42 / -8' },
-            { label: 'Saxnaanta AI', value: '99.2% Live' },
-          ],
-        },
-        {
-          id: 'adas',
-          label: 'Kaamirada ADAS (Wadada)',
-          badge: 'ADAS COLLISION GUARD',
-          headline: 'Ka hortagga shilalka & ogaanshaha dhacdooyinka waddada',
-          summary:
-            'Kaamirada ADAS waxay cabbirtaa fogaanta baabuurta kale, xarriiqda waddada, iyo khataraha soo wajaha baska iyadoo siinaysa digniin degdeg ah.',
-          stats: [
-            { label: 'Fogaanta Hore', value: '18.4m Safe' },
-            { label: 'Xaaladda Haadka', value: 'Centered' },
-            { label: 'Dhacdooyinka', value: 'Auto-Clipped' },
-          ],
-        },
-        {
-          id: 'dms',
-          label: 'Ilaalinta Darawalka',
-          badge: 'DRIVER SAFETY AI',
-          headline: 'Hubi in darawalku feejigan yahay safar kasta',
-          summary:
-            'Nidaamku wuxuu isla markiiba ogaadaa haddii darawalku hurdo dareemo, taleefan isticmaalo, ama uu ka jeesto waddada, wuxuuna u diraa digniin maamulka.',
-          stats: [
-            { label: 'Feejignaanta', value: '98% Focused' },
-            { label: 'Taleefan / Jeedis', value: '0 Alerts' },
-            { label: 'Xaaladda', value: 'Active Monitor' },
-          ],
-        },
-        {
-          id: 'gps',
-          label: 'GPS-ka Basaska',
-          badge: 'LIVE FLEET MAP',
-          headline: 'Arag halka ay kala joogaan dhammaan basaskaaga hal mar',
-          summary:
-            'Xafiiska maamulka wuxuu si toos ah u arkaa bas kasta halka uu marayo, xawaarihiisa, cidda kaxaysa, iyo waqtiga uu gaarayo goobta.',
-          stats: [
-            { label: 'Basaska Socda', value: '18 / 20 Active' },
-            { label: 'Xawaaraha Celcelis', value: '36 km/h' },
-            { label: 'Cusboonaysiinta', value: 'Live Sync' },
-          ],
-        },
-      ],
-    },
-    appsSection: {
-      eyebrow: 'Mobile Apps (3D Experience)',
-      title: 'Hal Nidaam oo Mobile ah: Darawalka, Waalidka & Maamulka',
-      subtitle:
-        'Dooro doorka aad rabto si aad uga dhex aragto taleefanka qaab 3D ah bogagga u soo baxaya Darawalka, Waalidka, iyo Maamulka (Org Admin).',
-      roles: [
-        {
-          id: 'driver',
-          label: 'Darawalka (Driver)',
-          badge: 'DRIVER APP',
-          title: 'Bogagga u Soo Baxaya Darawalka',
-          desc: 'Darawalku wuxuu taleefankiisa ka arkaa safarka u qorshaysan, joogsiyada xiga, liiska ardayda/rakaabka la qaadayo, iyo xaaladda kaamirooyinka.',
-          features: [
-            'Bilow & Dhammee safarka hal gujin (Start / End Trip)',
-            'Liiska joogsiyada iyo tirada ardayda joogsi kasta',
-            'Xaqiijinta fuulitaanka & degitaanka rakaabka',
-          ],
-          pages: [
-            {
-              tabLabel: 'Safarka',
-              headerTitle: 'Safarka Subaxda • Bus #04',
-              statusBadge: 'SOCDA',
-              cards: [
-                { title: 'Joogsiga Xiga: KM4', subtitle: '400m • 2 daqiiqo', metric: '6 Arday' },
-                { title: 'Wadarta Saaran', subtitle: 'Kaamirada AI + Liiska', metric: '22 / 24' },
-                { title: 'Waddada Route B-12', subtitle: 'Hodan -> Dugsiga', metric: 'On Time' },
-              ],
-            },
-            {
-              tabLabel: 'Ardayda',
-              headerTitle: 'Liiska Fuulitaanka • KM4',
-              statusBadge: 'CHECK-IN',
-              cards: [
-                { title: 'Axmed Cumar', subtitle: 'Waalid: Cumar Cali', metric: 'Fuulay ✓' },
-                { title: 'Xaliimo Xasan', subtitle: 'Waalid: Xasan Nuur', metric: 'Fuushay ✓' },
-                { title: 'Cabdiqani Maxamed', subtitle: 'Joogsiga Taleex', metric: 'Sugaya' },
-              ],
-            },
-            {
-              tabLabel: 'Kaamiro',
-              headerTitle: 'Xaaladda Qalabka Baska',
-              statusBadge: 'ONLINE',
-              cards: [
-                { title: 'GPS Tracker', subtitle: 'Maka Al-Mukarama Rd', metric: '38 km/h' },
-                { title: 'Kaamirada ADAS & Darawal', subtitle: 'Feejignaan Wanaagsan', metric: 'Active' },
-                { title: 'Kaamirada Tirinta', subtitle: 'Albaabka Baska', metric: '22 Inside' },
-              ],
-            },
-          ],
-        },
-        {
-          id: 'parent',
-          label: 'Waalidka (Parent)',
-          badge: 'PARENT APP',
-          title: 'Bogagga u Soo Baxaya Waalidka',
-          desc: 'Waalidku wuxuu toos uga arkaa taleefanka meesha uu marayo baska ilmihiisu saaran yahay, ogeysiisyada imaanshaha, iyo taariikhda safarka.',
-          features: [
-            'Khariidad toos ah oo muujinaysa meesha basku marayo',
-            'Ogeysiis degdeg ah marka ilmuhu baska raaco ama ka dego',
-            'Taariikhda safarrada subax & galab oo kaydsan',
-          ],
-          pages: [
-            {
-              tabLabel: 'Khariidad',
-              headerTitle: 'Baska #04 • Meesha uu Marayo',
-              statusBadge: '3 MIN ETA',
-              cards: [
-                { title: 'Waddada Maka Al-Mukarama', subtitle: 'Ku soo dhowaada guriga', metric: '35 km/h' },
-                { title: 'Axmed Cumar', subtitle: 'Wuu fuulay baska 06:42 AM', metric: 'Saaran' },
-                { title: 'Darawalka: Maxamed', subtitle: 'Badqabka ADAS: Hagaagsan', metric: 'Verified' },
-              ],
-            },
-            {
-              tabLabel: 'Ogeysiis',
-              headerTitle: 'Ogeysiisyada Tooska ah',
-              statusBadge: 'LIVE ALERTS',
-              cards: [
-                { title: 'Basku wuu soo dhow yahay', subtitle: '2 daqiiqo ayuu ku soo gaarayaa', metric: '06:39 AM' },
-                { title: 'Ilmahaagu baska wuu raacay', subtitle: 'Xaqiijin kaamiro & darawal', metric: '06:42 AM' },
-                { title: 'Wuxuu gaaray dugsiga', subtitle: 'Si nabad ah ayuu u degay', metric: '07:10 AM' },
-              ],
-            },
-            {
-              tabLabel: 'Ilmaha',
-              headerTitle: 'Xogta Ardayga & Baska',
-              statusBadge: 'ACTIVE',
-              cards: [
-                { title: 'Axmed Cumar', subtitle: 'Fasalka 6aad • Route B-12', metric: 'Bus #04' },
-                { title: 'Subax & Galab', subtitle: 'Qaadis & Soo celin joogto ah', metric: 'Mon–Sat' },
-                { title: 'Xiriirka Dugsiga', subtitle: 'Wac xafiiska gaadiidka', metric: '24/7' },
-              ],
-            },
-          ],
-        },
-        {
-          id: 'admin',
-          label: 'Maamulka (Org Admin)',
-          badge: 'ORG ADMIN APP',
-          title: 'Bogagga u Soo Baxaya Maamulka (Org Admin)',
-          desc: 'Maamulaha dugsiga ama shirkadda wuxuu gacanta ku hayaa dhammaan basaska, kaamirooyinka AI, digniinaha wadada, iyo dakhliga bas walba.',
-          features: [
-            'Tirada basaska socda & meesha mid walba joogo',
-            'Dakhliga iyo kharashka bas kasta oo toos looga arko mobile-ka',
-            'Digniinaha kaamirooyinka (ADAS, Darawal, & Tirada Dadka)',
-          ],
-          pages: [
-            {
-              tabLabel: 'Basaska',
-              headerTitle: 'Xaaladda Dhammaan Basaska',
-              statusBadge: '18 ONLINE',
-              cards: [
-                { title: 'Bus #01 • Hodan Route', subtitle: '34 Rakaab • GPS Active', metric: '38 km/h' },
-                { title: 'Bus #04 • KM4 Route', subtitle: '22 Arday • Kaamirooyin OK', metric: '32 km/h' },
-                { title: 'Bus #07 • Wadajir', subtitle: '40 Rakaab • Safar Socda', metric: '41 km/h' },
-              ],
-            },
-            {
-              tabLabel: 'Dakhliga',
-              headerTitle: 'Dakhliga Bas Walba (Bishan)',
-              statusBadge: 'PROFIT +74%',
-              cards: [
-                { title: 'Bus #01 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,450 • Kharash $610', metric: '+$1,840' },
-                { title: 'Bus #04 • Dakhli & Faa’iido', subtitle: 'Dakhli $1,980 • Kharash $490', metric: '+$1,490' },
-                { title: 'Bus #07 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,820 • Kharash $720', metric: '+$2,100' },
-              ],
-            },
-            {
-              tabLabel: 'AI Alerts',
-              headerTitle: 'Digniinaha Kaamirooyinka AI',
-              statusBadge: 'SAFE FLEET',
-              cards: [
-                { title: 'Tirinta Rakaabka', subtitle: 'Dhammaan basaska isku mid', metric: '99.2% Sync' },
-                { title: 'Kaamirada ADAS', subtitle: 'Hal digniin oo bareeg kedis ah', metric: 'Bus #09' },
-                { title: 'Ilaalinta Darawalka', subtitle: 'Dhammaan darawalladu way feejigan yihiin', metric: '100% OK' },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    financeSection: {
-      eyebrow: 'Maamulka Dakhliga Basaska',
-      title: 'Ogoow Bas Walba Waxa Ka Soo Gala & Waxa Ka Baxa',
-      subtitle:
-        'Xoogga waxaan saarnay in maamulku si cad u ogaado lacagta bas walba soo saaro — ha ahaato lacagta ardayda dugsiga ama dakhli kale oo gaadiid — iyo kharashkiisa.',
-      cards: [
-        {
-          tag: 'PER-BUS INCOME',
-          title: 'Dakhliga Bas Kasta (Arday ama Rakaab Kale)',
-          desc: 'Maamulku wuxuu si gaar ah u arkaa bas walba lacagta ka soo gasha bishii ama maalintii, ha ahaato bas qaada arday dugsi ama mid shaqooyin kale qabta.',
-        },
-        {
-          tag: 'FUEL & MAINTENANCE',
-          title: 'Kharashka Shidaalka, Dayactirka & Darawalka',
-          desc: 'Diiwaangeli shidaalka, adeegga dayactirka, iyo kharash kasta adigoo ku xiraya baska gaarka ah si aysan lacagtu isku qasmin.',
-        },
-        {
-          tag: 'NET PROFIT PER BUS',
-          title: 'Faa’iidada Saafiga ah & Warbixinta Maamulka',
-          desc: 'Isbarbardhig basaska midka ugu wax-soo-saarka badan iyo midka kharashka badan, adigoo xitaa la barbar dhigaya tirada dadka kaamiradu tirisay.',
-        },
-      ],
-      ledgerTitle: 'Tusaale: Warbixinta Dakhliga Bas Walba (Live P&L)',
-      ledgerSubtitle: 'Maamulku wuxuu isla markiiba arkaa dakhliga, kharashka, iyo faa’iidada bas kasta.',
-      buses: [
-        {
-          bus: 'Bus #01 (34 Seats)',
-          source: 'Ardayda Dugsiga + Qandaraas',
-          income: '$2,450',
-          expense: '$610',
-          profit: '+$1,840',
-        },
-        {
-          bus: 'Bus #04 (28 Seats)',
-          source: 'Ardayda Dugsiga',
-          income: '$1,980',
-          expense: '$490',
-          profit: '+$1,490',
-        },
-        {
-          bus: 'Bus #07 (45 Seats)',
-          source: 'Rakaab & Safarro Gaar ah',
-          income: '$2,820',
-          expense: '$720',
-          profit: '+$2,100',
-        },
-      ],
-      workflowTitle: 'Sida Nidaamka Loogu Xiro 3 Tallaabo',
-      workflowSteps: [
-        {
-          step: '01',
-          title: 'Rakibidda GPS & Kaamirooyinka AI',
-          desc: 'Waxaan basaskaaga ku rakibnaa GPS iyo kaamirooyinka tirinta dadka, ADAS, iyo ilaalinta darawalka.',
-        },
-        {
-          step: '02',
-          title: 'Dejinta Basaska & Kooxda',
-          desc: 'Waxaan ku xirnaa bas kasta waddadiisa, darawalkiisa, iyo qoondada xisaabaadka maamulka.',
-        },
-        {
-          step: '03',
-          title: 'Bilowga & Kormeerka Tooska ah',
-          desc: 'Maamulka, darawallada, iyo waalidiinta ayaa ka bilaaba isticmaalka app.raadsystems.tech & mobile.',
-        },
-      ],
-    },
-    contact: {
-      eyebrow: 'Nala Soo Xiriir',
-      title: 'Diyaar ma u tahay inaad casriyeyso Dugsigaaga ama basaskaaga?',
-      subtitle:
-        'Nala soo xiriir maanta si aan kuu tusno Demo toos ah ama aan uga wada hadalno qalabka kaamirooyinka AI, GPS-ka, iyo nidaamka maamulka basaskaaga.',
-      infoTitle: 'Xogta Xafiiska & Xiriirka Tooska ah',
-      locationLabel: 'Goobta',
-      locationValue: 'Muqdisho, Soomaaliya',
-      emailLabel: 'Email-ka Rasmiga ah',
-      phonesLabel: 'Telefoon & WhatsApp',
-      hoursLabel: 'Saacadaha Shaqada',
-      hoursValue: 'Sabti – Khamiis: 8:00 AM – 6:00 PM',
-      formTitle: 'Dalbo Demo ama Warbixin',
-      nameLabel: 'Magacaaga Buuxa',
-      namePlaceholder: 'Tusaale: Cabdiraxmaan Maxamed',
-      schoolLabel: 'Magaca Dugsiga / Shirkadda Basaska',
-      schoolPlaceholder: 'Tusaale: Al-Nuur Academy ama Shirkadda Gaadiidka',
-      phoneLabel: 'Lambarka Telefoonka / WhatsApp',
-      phonePlaceholder: '+252 61 ...',
-      interestLabel: 'Adeegga aad danaynayso',
-      interests: [
-        'Dhammaan RAAD Platform (Kaamirooyinka AI + GPS + Apps + Dakhliga)',
-        'Kaamirooyinka AI (Tirinta Dadka, ADAS & Darawal)',
-        'La Socodka GPS-ka Basaska & App-ka Waalidka/Darawalka',
-        'Xisaabinta Dakhliga & Kharashka Bas Walba',
-      ],
-      messageLabel: 'Faahfaahin Kooban',
-      messagePlaceholder: 'Tirada basaska ama waxa aad u baahan tahay...',
-      sendWhatsapp: 'Ku Dir WhatsApp',
-      sendEmail: 'Ku Dir Email',
-      submitOnline: 'U Dir Shirkadda',
-      sentSuccess:
-        'Mahadsanid! Xogtaada waa la diyaariyay — haddii aadan toos ugu xirnayn server-ka, riix "Ku Dir WhatsApp" si kooxdu isla markiiba u aragto.',
-    },
-    assistant: {
-      prompts: [
-        'Nala soo xiriir 👋',
-        'Waydii Kaamirooyinka AI 🤖',
-        'Xisaabi Dakhliga Bas Walba 💰',
-        'Dalbo Demo Bilaash ah ✨',
-      ],
-      headerTitle: 'Kaaliyaha RAAD (AI Agent)',
-      headerStatus: 'Diyaar u ah inuu ku caawiyo',
-      welcomeMessage:
-        'Salaan! Waxaan ahay kaaliyaha RAAD. Taabo mid ka mid ah su’aalaha hoose si aad u hesho jawaab degdeg ah, ama xogtaada toos ugu dir shirkadda.',
-      quickQuestionsTitle: 'Su’aalaha Diyaarsan (Taabo mid):',
-      faqs: [
-        {
-          id: 'cameras',
-          question: 'Sidee u shaqeeyaan kaamirooyinka casriga ah ee AI?',
-          answer:
-            'Waxaan bixinaa 3 nooc oo kaamirooyin AI ah: (1) Kaamira tirisa dadka/ardayda soo fuula iyo kuwa dega, (2) Kaamira ADAS ah oo ka digta shilalka iyo khataraha waddada, iyo (3) Kaamira ilaalisa feejignaanta darawalka (hurdo ama taleefan).',
-        },
-        {
-          id: 'finance',
-          question: 'Sideen ku ogaan karaa dakhliga bas walba?',
-          answer:
-            'Nidaamka RAAD wuxuu bas kasta u sameeyaa xisaab u gaar ah: wuxuu diiwaangeliyaa dakhliga ka soo gala (ha ahaato arday dugsi ama rakaab kale), kharashka shidaalka & dayactirka, iyo faa’iidada saafiga ah — waxaadna ka arki kartaa app-ka Maamulka.',
-        },
-        {
-          id: 'apps',
-          question: 'Yaa isticmaali kara Mobile App-ka?',
-          answer:
-            'App-ku wuxuu leeyahay bogag u gaar ah 3 qof: Darawalka (liiska safarka & ardayda), Waalidka (meesha basku marayo & ogeysiis), iyo Maamulka / Org Admin (dhammaan basaska, kaamirooyinka & dakhliga).',
-        },
-        {
-          id: 'start',
-          question: 'Sideen u bilaabaa ama Demo u dalbadaa?',
-          answer:
-            'Aad bay u fududahay! Buuxi xogta kooban ee hoose si aad toos ugu soo dirto shirkadda RAAD (ama WhatsApp-keenna +252 61 764 7621), kooxdeenna Muqdisho ayaa isla maanta kugula soo xiriiraysa.',
-        },
-      ],
-      contactPromptTitle: 'Toos ugu dir Shirkadda RAAD',
-      contactPromptDesc: 'Geli magacaaga iyo lambarkaaga si maamulka shirkaddu u helo fariintaada.',
-      openFormBtn: 'La Xiriir Kooxda / Dir Xogtaada',
-      namePlaceholder: 'Magacaaga buuxa',
-      orgPlaceholder: 'Magaca dugsiga ama shirkadda basaska',
-      phonePlaceholder: 'Telefoon / WhatsApp (+252...)',
-      notePlaceholder: 'Tirada basaska ama fariintaada...',
-      submitToSystem: 'U Dir Nidaamka Shirkadda',
-      sendWhatsappBtn: 'Toos ugu Dir WhatsApp',
-      submittedNotice: 'Xogtaada si guul ah ayaa loogu diray nidaamka shirkadda RAAD! Kooxdu way kula soo xiriiri doontaa.',
-      submittedLocalNotice:
-        'Xogtaada waa la diiwaangeliyay! Fadlan riix "Toos ugu Dir WhatsApp" si kooxdu isla ilbiriqsigan u aragto.',
-    },
-    footer: {
-      tagline:
-        'Nidaamka casriga ah ee la socodka GPS-ka basaska, kaamirooyinka AI, mobile apps-ka, iyo xisaabinta dakhliga bas walba.',
-      platformTitle: 'Nidaamka',
-      companyTitle: 'Xiriirka',
-      rights: 'Dhammaan xuquuqdu way dhowran tahay.',
-      builtFor: 'Loo dhisay dugsiyada & shirkadaha basaska Soomaaliya.',
-    },
-  },
   en: {
     nav: {
       platform: 'Platform',
@@ -616,88 +171,88 @@ export const translations: Record<Language, TranslationSchema> = {
       titleHighlight: 'Bus Fleet, AI Cameras',
       titleEnd: ' & Per-Bus Finance',
       subtitle:
-        'One unified platform combining real-time GPS tracking across all buses, intelligent AI cameras (passenger counting, ADAS collision warning, driver monitoring), Driver/Parent/Admin mobile apps, and exact income tracking for every bus.',
+        'One unified platform combining live GPS tracking for every bus, smart AI cameras (people counting, inside driver monitoring & outside incident alerts), two-way driver-to-management Intercom, automated parent home-arrival messages, mobile apps, and exact per-bus income tracking.',
       ctaPrimary: 'Request a Live Demo',
       ctaSecondary: 'Open Dashboard',
       liveLabel: 'Live Operations • RAAD Platform',
-      liveDesc: 'Track every bus location, AI safety alerts, and passenger counts in real time.',
+      liveDesc: 'Monitor every bus location, AI camera alerts, intercom voice, and passenger counts live.',
       telemetry: {
         gps: 'All-Bus Live GPS',
-        video: 'AI Cameras & ADAS',
-        apps: 'Driver • Parent • Admin',
+        video: 'Smart AI Cameras',
+        apps: 'Intercom & Parent Alerts',
         finance: 'Per-Bus Income',
       },
       metrics: [
-        { value: 'AI Cameras', label: 'People Count, ADAS & Driver Safety' },
-        { value: 'Live GPS', label: 'Every Bus Location 24/7' },
+        { value: 'AI Cameras', label: 'Counting, Driver & Road Safety' },
+        { value: 'Intercom + SMS', label: 'Live Voice & Home Arrival Alerts' },
         { value: 'Per-Bus P&L', label: 'Revenue & Cost per Vehicle' },
       ],
     },
     pillars: {
       eyebrow: 'Core Capabilities',
-      title: 'Smart AI Vision & GPS Built for Every School & Bus Fleet',
+      title: 'Smart AI Cameras, Intercom & GPS Built for Every Bus Fleet',
       subtitle:
-        'Give management complete visibility into passenger counts, road safety, driver alertness, and exact per-bus profitability.',
+        'Complete visibility over passenger counts, driver behavior, external road incidents, parent arrival messages, and per-bus profitability.',
       items: [
         {
           id: 'counting',
-          tag: '01 • AI PASSENGER COUNT',
-          title: 'AI People & Student Counting Camera',
-          desc: 'Smart door-mounted AI camera automatically counts every student or passenger boarding and exiting the bus in real time.',
+          tag: '01 • AI CAMERAS',
+          title: 'Smart AI Cameras & People Counting',
+          desc: 'We install smart AI cameras on every bus to count students and passengers entering or exiting while watching both inside the bus and outside on the road.',
           bullets: [
-            'Accurate live count of passengers entering & exiting',
-            'Cross-check onboard headcount against bus revenue',
-            'Zero-left-behind end-of-trip safety verification',
+            'Accurate automatic counting of passengers boarding & exiting',
+            'Inside cabin & outside road AI monitoring in real time',
+            'Cross-check passenger headcount with collected bus income',
           ],
         },
         {
-          id: 'adas',
-          tag: '02 • ADAS ROAD SAFETY',
-          title: 'ADAS Road & Collision Detection Camera',
-          desc: 'Forward-facing AI vision monitors traffic ahead, warns of imminent collisions, and records road incidents automatically.',
+          id: 'safety',
+          tag: '02 • INSTANT ALERTS',
+          title: 'Inside Violations & Outside Incident Alerts',
+          desc: 'Management receives instant alerts whenever an issue happens inside the bus or outside on the road—zero blind spots.',
           bullets: [
-            'Forward collision & sudden-braking alerts',
-            'Lane departure and unsafe distance monitoring',
-            'Automatic incident video evidence for road events',
+            'Instant alert if driver is smoking, sleeping, or making an error',
+            'Immediate notification for outside accidents or pedestrian impact',
+            'Automatic video evidence saved for every safety event',
           ],
         },
         {
-          id: 'dms',
-          tag: '03 • DRIVER MONITORING',
-          title: 'AI Driver Monitoring Camera',
-          desc: 'In-cabin AI camera monitors driver attentiveness throughout every trip to keep students and passengers safe.',
+          id: 'intercom',
+          tag: '03 • INTERCOM & PARENTS',
+          title: 'Two-Way Intercom & Parent Home Alerts',
+          desc: 'Built-in Intercom lets management talk directly to the driver anytime, while parents receive automatic messages when the bus approaches or reaches home.',
           bullets: [
-            'Drowsiness, fatigue, and eye-closure detection',
-            'Phone usage and distraction alerts in real time',
-            'Per-driver safety score and behavior history',
+            'Two-way voice Intercom between driver and fleet management',
+            'Automated alert to parents when the bus nears or arrives at home',
+            'Instant confirmation when students board or exit the bus',
           ],
         },
         {
           id: 'gps',
           tag: '04 • LIVE FLEET GPS',
           title: 'Live GPS Tracking for Every Bus',
-          desc: 'See where every single bus in your fleet is right now on one live map with speed, route progress, and stop ETAs.',
+          desc: 'See where every bus in your fleet is right now on one live map with speed, route progress, and stop ETAs.',
           bullets: [
             'All active buses displayed together on one live map',
             'Speeding, route deviation, and geofence alerts',
-            'Complete daily trip logs and distance reports',
+            'Complete daily trip history and distance logs',
           ],
         },
       ],
     },
     camerasSection: {
       eyebrow: 'Platform Preview',
-      title: 'See How Smart AI Cameras & Live GPS Work Together',
+      title: 'See How Smart AI Cameras, Intercom & GPS Work Together',
       subtitle:
-        'Select each module below to inspect the animated 3D camera sensors and live multi-bus GPS map.',
+        'Select each module below to explore our animated 3D AI cameras, instant safety alerts, Intercom, and live multi-bus GPS map.',
       tabs: [
         {
           id: 'counting',
-          label: 'People Counting (AI)',
+          label: 'AI People Counting',
           badge: 'AI PASSENGER COUNTER',
           headline: 'Know exactly how many people are on every bus at all times',
           summary:
-            'Our AI doorway camera counts passengers entering and exiting automatically so administrators always have verified headcounts.',
+            'Our smart AI camera counts students and passengers entering and exiting automatically so administrators always have verified headcounts.',
           stats: [
             { label: 'Onboard Now', value: '34 Passengers' },
             { label: 'Boarded / Exited', value: '+42 / -8' },
@@ -705,29 +260,29 @@ export const translations: Record<Language, TranslationSchema> = {
           ],
         },
         {
-          id: 'adas',
-          label: 'ADAS Road Camera',
-          badge: 'ADAS COLLISION GUARD',
-          headline: 'Prevent accidents and detect road incidents early',
+          id: 'safety',
+          label: 'Inside & Outside Alerts',
+          badge: 'AI SAFETY ALERTS',
+          headline: 'Instant alerts for driver violations and external road incidents',
           summary:
-            'Forward ADAS vision measures distance to vehicles ahead, tracks road lanes, and triggers instant alerts before accidents happen.',
+            'Receive real-time alerts if the driver smokes, falls asleep, or makes a mistake inside—or if an outside accident or pedestrian collision occurs.',
           stats: [
-            { label: 'Headway Distance', value: '18.4m Safe' },
-            { label: 'Lane Status', value: 'Centered' },
-            { label: 'Road Events', value: 'Auto-Clipped' },
+            { label: 'Cabin Monitor', value: 'Smoke / Sleep Guard' },
+            { label: 'Exterior AI', value: 'Crash & Impact Alert' },
+            { label: 'Alert Speed', value: 'Instant Push' },
           ],
         },
         {
-          id: 'dms',
-          label: 'Driver Monitoring',
-          badge: 'DRIVER SAFETY AI',
-          headline: 'Protect passengers by keeping drivers alert on every trip',
+          id: 'intercom',
+          label: 'Intercom & Home Alerts',
+          badge: 'INTERCOM + PARENT SMS',
+          headline: 'Direct driver voice Intercom & automated parent arrival alerts',
           summary:
-            'Detects driver fatigue, drowsiness, phone use, or distraction and alerts both the cab and fleet management immediately.',
+            'Talk directly with the driver through the onboard Intercom anytime, while parents automatically receive messages when the bus is nearing or arrives at home.',
           stats: [
-            { label: 'Alertness Score', value: '98% Focused' },
-            { label: 'Distractions', value: '0 Alerts' },
-            { label: 'Status', value: 'Active Monitor' },
+            { label: 'Intercom Audio', value: '2-Way Clear Voice' },
+            { label: 'Parent Alert', value: 'Approaching / Arrived' },
+            { label: 'Response', value: 'Real-Time Sync' },
           ],
         },
         {
@@ -756,11 +311,11 @@ export const translations: Record<Language, TranslationSchema> = {
           label: 'Driver',
           badge: 'DRIVER APP',
           title: 'Screens Built for the Driver',
-          desc: 'Drivers view their active trip route, upcoming stops, student/passenger check-in list, and live AI camera & GPS status.',
+          desc: 'Drivers view their active trip route, upcoming stops, student/passenger check-in list, and two-way Intercom connection with management.',
           features: [
             'One-tap Start & End Trip controls',
-            'Ordered stop list with expected passenger count',
-            'Quick boarding & drop-off confirmation',
+            'Direct voice Intercom connection with fleet management',
+            'Ordered stop list with automatic parent arrival triggers',
           ],
           pages: [
             {
@@ -768,9 +323,9 @@ export const translations: Record<Language, TranslationSchema> = {
               headerTitle: 'Morning Trip • Bus #04',
               statusBadge: 'ACTIVE',
               cards: [
-                { title: 'Next Stop: KM4', subtitle: '400m • 2 mins away', metric: '6 Students' },
+                { title: 'Next Stop: KM4', subtitle: '400m • Parent alert auto-sent', metric: '6 Students' },
                 { title: 'Total Onboard', subtitle: 'AI Counter + Manifest', metric: '22 / 24' },
-                { title: 'Route B-12', subtitle: 'Hodan -> Campus', metric: 'On Time' },
+                { title: 'Intercom Channel', subtitle: 'Control room connected', metric: 'Ready' },
               ],
             },
             {
@@ -778,19 +333,19 @@ export const translations: Record<Language, TranslationSchema> = {
               headerTitle: 'Boarding List • KM4',
               statusBadge: 'CHECK-IN',
               cards: [
-                { title: 'Ahmed Omar', subtitle: 'Parent: Omar Ali', metric: 'Boarded ✓' },
-                { title: 'Halima Hassan', subtitle: 'Parent: Hassan Nur', metric: 'Boarded ✓' },
-                { title: 'Abdiqani Mohamed', subtitle: 'Taleex Stop', metric: 'Waiting' },
+                { title: 'Ahmed Omar', subtitle: 'Home alert sent • 06:40 AM', metric: 'Boarded ✓' },
+                { title: 'Halima Hassan', subtitle: 'Home alert sent • 06:41 AM', metric: 'Boarded ✓' },
+                { title: 'Abdiqani Mohamed', subtitle: 'Approaching home stop', metric: 'Notified' },
               ],
             },
             {
               tabLabel: 'Safety',
-              headerTitle: 'Onboard Bus Sensors',
+              headerTitle: 'Onboard Bus AI & Voice',
               statusBadge: 'ONLINE',
               cards: [
                 { title: 'Live GPS', subtitle: 'Maka Al-Mukarama Rd', metric: '38 km/h' },
-                { title: 'ADAS & Driver AI', subtitle: 'All systems normal', metric: 'Active' },
-                { title: 'People Counter', subtitle: 'Doorway AI Sensor', metric: '22 Inside' },
+                { title: 'AI Safety Cameras', subtitle: 'Inside & outside active', metric: 'Normal' },
+                { title: 'Intercom Hardware', subtitle: 'Two-way voice ready', metric: 'Active' },
               ],
             },
           ],
@@ -800,31 +355,31 @@ export const translations: Record<Language, TranslationSchema> = {
           label: 'Parent',
           badge: 'PARENT APP',
           title: 'Screens Built for Parents',
-          desc: 'Parents watch their child’s bus live on the map, receive instant boarding & arrival notifications, and review trip history.',
+          desc: 'Parents receive automatic messages when the bus is approaching or arrives at their home, track the bus live, and confirm safe boarding.',
           features: [
-            'Live bus map with arrival countdown',
-            'Instant boarding & drop-off push alerts',
-            'Daily morning & afternoon trip history',
+            'Automatic message when the bus nears or reaches home',
+            'Live bus map with real-time arrival countdown',
+            'Instant boarding & safe school drop-off alerts',
           ],
           pages: [
             {
               tabLabel: 'Live Map',
-              headerTitle: 'Bus #04 • Live Location',
-              statusBadge: '3 MIN ETA',
+              headerTitle: 'Bus #04 • Near Your Home',
+              statusBadge: 'ARRIVING',
               cards: [
-                { title: 'Maka Al-Mukarama Rd', subtitle: 'Approaching pickup stop', metric: '35 km/h' },
-                { title: 'Ahmed Omar', subtitle: 'Boarded at 06:42 AM', metric: 'Onboard' },
-                { title: 'Driver: Mohamed', subtitle: 'ADAS Safety: Normal', metric: 'Verified' },
+                { title: 'Bus Approaching Home', subtitle: 'Arriving at your gate in 2 mins', metric: '35 km/h' },
+                { title: 'Ahmed Omar', subtitle: 'Boarded safely at 06:42 AM', metric: 'Onboard' },
+                { title: 'Driver: Mohamed', subtitle: 'AI Cameras: All Normal', metric: 'Verified' },
               ],
             },
             {
               tabLabel: 'Alerts',
-              headerTitle: 'Real-Time Notifications',
+              headerTitle: 'Home & Boarding Messages',
               statusBadge: 'LIVE ALERTS',
               cards: [
-                { title: 'Bus Approaching Stop', subtitle: 'Arriving in 2 minutes', metric: '06:39 AM' },
-                { title: 'Child Boarded Safely', subtitle: 'Verified by driver & camera', metric: '06:42 AM' },
-                { title: 'Arrived at School', subtitle: 'Dropped off safely', metric: '07:10 AM' },
+                { title: 'Bus Approaching Home', subtitle: 'Message sent 2 mins before stop', metric: '06:39 AM' },
+                { title: 'Bus Arrived at Home', subtitle: 'Waiting at pickup point', metric: '06:41 AM' },
+                { title: 'Child Boarded Safely', subtitle: 'Verified by AI camera & driver', metric: '06:42 AM' },
               ],
             },
             {
@@ -833,7 +388,7 @@ export const translations: Record<Language, TranslationSchema> = {
               statusBadge: 'ACTIVE',
               cards: [
                 { title: 'Ahmed Omar', subtitle: 'Grade 6 • Route B-12', metric: 'Bus #04' },
-                { title: 'Pickup Schedule', subtitle: 'Morning & Afternoon runs', metric: 'Mon–Sat' },
+                { title: 'Home Pickup Alerts', subtitle: 'SMS & App notifications enabled', metric: 'On' },
                 { title: 'School Transport Desk', subtitle: 'Direct support access', metric: '24/7' },
               ],
             },
@@ -844,11 +399,11 @@ export const translations: Record<Language, TranslationSchema> = {
           label: 'Org Admin',
           badge: 'ORG ADMIN APP',
           title: 'Screens Built for Org Admins',
-          desc: 'School directors and fleet owners monitor every bus, view AI camera safety alerts, and inspect per-bus revenue & profit on the go.',
+          desc: 'School directors and bus owners monitor every bus, receive instant smoking/sleeping/accident alerts, call drivers via Intercom, and track per-bus revenue.',
           features: [
-            'Live overview of all active buses & routes',
+            'Instant alerts for smoking, sleeping, or outside accidents',
+            'One-tap Intercom voice call to any bus driver',
             'Per-bus income, expenses & net profit on mobile',
-            'Instant AI camera alerts (ADAS, Driver & Headcount)',
           ],
           pages: [
             {
@@ -856,8 +411,8 @@ export const translations: Record<Language, TranslationSchema> = {
               headerTitle: 'All Active Buses',
               statusBadge: '18 ONLINE',
               cards: [
-                { title: 'Bus #01 • Hodan Route', subtitle: '34 Passengers • GPS Live', metric: '38 km/h' },
-                { title: 'Bus #04 • KM4 Route', subtitle: '22 Students • Cameras OK', metric: '32 km/h' },
+                { title: 'Bus #01 • Hodan Route', subtitle: '34 Passengers • Intercom Ready', metric: '38 km/h' },
+                { title: 'Bus #04 • KM4 Route', subtitle: '22 Students • AI Cameras OK', metric: '32 km/h' },
                 { title: 'Bus #07 • Wadajir', subtitle: '40 Passengers • In Transit', metric: '41 km/h' },
               ],
             },
@@ -873,12 +428,12 @@ export const translations: Record<Language, TranslationSchema> = {
             },
             {
               tabLabel: 'AI Alerts',
-              headerTitle: 'AI Camera Safety Feed',
-              statusBadge: 'SAFE FLEET',
+              headerTitle: 'Instant Safety & Incident Feed',
+              statusBadge: '24/7 GUARD',
               cards: [
-                { title: 'Passenger Counting', subtitle: 'All buses synchronized', metric: '99.2% Sync' },
-                { title: 'ADAS Road Camera', subtitle: '1 sudden-brake alert logged', metric: 'Bus #09' },
-                { title: 'Driver Monitoring', subtitle: 'All drivers alert & focused', metric: '100% OK' },
+                { title: 'Cabin Violation Monitor', subtitle: 'Smoking, sleep & phone check', metric: '0 Violations' },
+                { title: 'Exterior Road & Impact', subtitle: 'Accident & pedestrian watch', metric: 'All Clear' },
+                { title: 'AI People Counter', subtitle: 'Passenger count synced to ledger', metric: '99.2% Sync' },
               ],
             },
           ],
@@ -936,13 +491,13 @@ export const translations: Record<Language, TranslationSchema> = {
       workflowSteps: [
         {
           step: '01',
-          title: 'Install GPS & Smart AI Cameras',
-          desc: 'We equip your buses with GPS trackers plus People Counting, ADAS, and Driver Monitoring cameras.',
+          title: 'Install GPS, Intercom & AI Cameras',
+          desc: 'We equip your buses with GPS trackers, two-way Intercom hardware, and smart AI cameras.',
         },
         {
           step: '02',
           title: 'Configure Fleet & Bus Accounts',
-          desc: 'We set up your buses, routes, drivers, and per-bus income/expense tracking.',
+          desc: 'We set up your buses, routes, drivers, parent home-alert zones, and per-bus income tracking.',
         },
         {
           step: '03',
@@ -955,7 +510,7 @@ export const translations: Record<Language, TranslationSchema> = {
       eyebrow: 'Get in Touch',
       title: 'Ready to Modernize Your School or Bus Fleet?',
       subtitle:
-        'Contact our Mogadishu team today for a live demo of our AI cameras, all-bus GPS tracking, mobile apps, and per-bus financial tracking.',
+        'Contact our Mogadishu team today for a live demo of our AI cameras, Intercom, parent home-arrival alerts, GPS tracking, and per-bus financial tracking.',
       infoTitle: 'Direct Contact & Office Details',
       locationLabel: 'Location',
       locationValue: 'Mogadishu, Somalia',
@@ -972,9 +527,9 @@ export const translations: Record<Language, TranslationSchema> = {
       phonePlaceholder: '+252 61 ...',
       interestLabel: 'Area of Interest',
       interests: [
-        'Full RAAD Platform (AI Cameras + GPS + Apps + Bus Finance)',
-        'Smart AI Cameras (People Count, ADAS & Driver Safety)',
-        'All-Bus GPS Tracking & Mobile Apps',
+        'Full RAAD Platform (AI Cameras + Intercom + GPS + Bus Finance)',
+        'Smart AI Cameras & Instant Incident Alerts',
+        'Intercom + Parent Home-Arrival Messages & GPS',
         'Per-Bus Revenue & Expense Tracking',
       ],
       messageLabel: 'Project Details',
@@ -989,7 +544,7 @@ export const translations: Record<Language, TranslationSchema> = {
       prompts: [
         'Chat with us 👋',
         'Ask about AI Cameras 🤖',
-        'Track Per-Bus Income 💰',
+        'Intercom & Parent Alerts 🎙️',
         'Request a Free Demo ✨',
       ],
       headerTitle: 'RAAD Assistant (AI Agent)',
@@ -1000,21 +555,21 @@ export const translations: Record<Language, TranslationSchema> = {
       faqs: [
         {
           id: 'cameras',
-          question: 'How do your smart AI cameras work?',
+          question: 'What do your AI cameras and alerts detect?',
           answer:
-            'RAAD provides 3 smart AI cameras: (1) People Counting camera for students/passengers entering and exiting, (2) ADAS road camera for collision warnings and road events, and (3) Driver Monitoring camera for drowsiness & distraction alerts.',
+            'We install smart AI cameras that count passengers entering/exiting and watch both inside and outside the bus. Management gets instant alerts if a driver smokes, sleeps, or makes an error inside—or if an outside accident or pedestrian impact happens.',
+        },
+        {
+          id: 'intercom',
+          question: 'Do you support Intercom & parent home messages?',
+          answer:
+            'Yes! Every bus can include a two-way Intercom so management and the driver can speak directly anytime, and parents automatically receive a message when the school bus is approaching or arrives at their home.',
         },
         {
           id: 'finance',
           question: 'How do I track revenue for each bus?',
           answer:
             'Every bus has its own financial ledger: track all incoming revenue (whether from school students or other transport income), fuel & maintenance costs, and net profit directly from the Org Admin app.',
-        },
-        {
-          id: 'apps',
-          question: 'Who gets access to the mobile app?',
-          answer:
-            'The RAAD app adapts to 3 roles: Driver (trips, stops & passenger list), Parent (live bus map & boarding alerts), and Org Admin (all buses, AI camera alerts & per-bus revenue).',
         },
         {
           id: 'start',
@@ -1038,11 +593,456 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Modern fleet platform for live all-bus GPS tracking, smart AI cameras, mobile apps, and per-bus revenue management.',
+        'Modern fleet platform for live all-bus GPS tracking, smart AI cameras, two-way Intercom, parent arrival alerts, and per-bus revenue management.',
       platformTitle: 'Platform',
       companyTitle: 'Contact',
       rights: 'All rights reserved.',
       builtFor: 'Built for schools and bus fleets in Somalia & beyond.',
+    },
+  },
+  so: {
+    nav: {
+      platform: 'Nidaamka',
+      cameras: 'Kaamirooyinka & GPS',
+      apps: 'Mobile Apps',
+      finance: 'Dakhliga Basaska',
+      contact: 'La Xiriir',
+      login: 'Gal Nidaamka',
+      demo: 'Dalbo Demo',
+    },
+    hero: {
+      badge: 'RAAD Platform • Muqdisho, Soomaaliya',
+      titleStart: 'Maamulka Casriga ah ee ',
+      titleHighlight: 'Basaska & Kaamirooyinka AI',
+      titleEnd: ' + Xisaabinta Dakhliga',
+      subtitle:
+        'Hal nidaam oo isku xira GPS-ka dhammaan basaska, kaamirooyin AI ah (tirinta dadka, ilaalinta gudaha & dhacdooyinka dibadda), qalabka Intercom oo darawalka & maamulka ku wada hadlaan, fariimaha waalidka marka baska guriga soo gaaro, iyo xisaabinta dakhliga bas walba.',
+      ctaPrimary: 'Dalbo Demo Bilaash ah',
+      ctaSecondary: 'Gal Dashboard-ka',
+      liveLabel: 'Kormeer Toos ah • Nidaamka RAAD',
+      liveDesc: 'La soco meesha bas walba marayo, digniinaha kaamirooyinka AI, Intercom-ka, iyo tirada rakaabka.',
+      telemetry: {
+        gps: 'GPS-ka Dhammaan Basaska',
+        video: 'Kaamirooyin AI ah',
+        apps: 'Intercom & Fariinta Waalidka',
+        finance: 'Dakhliga Bas Walba',
+      },
+      metrics: [
+        { value: 'AI Cameras', label: 'Tirinta Dadka, Gudaha & Dibadda' },
+        { value: 'Intercom + SMS', label: 'Wadahadal Toos ah & Fariinta Guriga' },
+        { value: 'Per-Bus P&L', label: 'Dakhliga & Kharashka Bas Kasta' },
+      ],
+    },
+    pillars: {
+      eyebrow: 'Awoodaha Nidaamka RAAD',
+      title: 'Kaamirooyin AI ah, Intercom & GPS Loogu Talagalay Basaskaaga',
+      subtitle:
+        'Maamulku wuxuu helayaa kormeer buuxa oo ku saabsan badqabka ardayda iyo rakaabka, dhaqdhaqaaqa darawalka, dhacdooyinka waddada, iyo lacagta bas walba.',
+      items: [
+        {
+          id: 'counting',
+          tag: '01 • AI CAMERAS',
+          title: 'Kaamirooyin AI ah & Tirinta Dadka',
+          desc: 'Basaska waxaan ku xirnaa kaamirooyin AI ah oo si otomaatig ah u tiriya dadka ama ardayda soo fuula iyo kuwa ka dega, iyagoo ilaaliya gudaha iyo dibadda baska.',
+          bullets: [
+            'Tirinta tooska ah ee ardayda ama rakaabka soo gala & kuwa baxa',
+            'Kaamirooyin AI ah oo kormeera gudaha baska iyo waddada dibadda',
+            'Isbarbardhigga tirada dadka raacay & lacagta bas walba soo gashay',
+          ],
+        },
+        {
+          id: 'safety',
+          tag: '02 • DIGNIIN DEGDEG AH',
+          title: 'Digniinta Khaladaadka Gudaha & Shilalka Dibadda',
+          desc: 'Mar walba oo wax ka dhacaan baska gudihiisa ama bannaankiisa, fariin digniin ah ayaa isla markiiba u soo dhacaysa maamulka.',
+          bullets: [
+            'Fariin haddii darawalku sigaar cabo, hurdo, ama qalad kale sameeyo',
+            'Digniin degdeg ah haddii dibadda shil ka dhaco ama qof la dardaro',
+            'Kaydinta caddeymaha muuqaalka marka dhacdo la diiwaangeliyo',
+          ],
+        },
+        {
+          id: 'intercom',
+          tag: '03 • INTERCOM & WAALIDKA',
+          title: 'Qalabka Intercom & Fariinta Waalidka ee Guriga',
+          desc: 'Basku wuxuu leeyahay qalab Intercom ah oo darawalka iyo maamulku ku wada hadlaan waqti kasta, waalidkuna wuxuu helaa fariin marka baska gurigooda soo gaaro ama ku soo dhowaado.',
+          bullets: [
+            'Intercom toos ah oo ay ku wada hadlaan darawalka & maamulka baska',
+            'Fariin u dhacaysa waalidka marka basku soo dhow yahay ama guriga yimaado',
+            'Xaqiijinta degdegga ah marka ardaygu baska raaco ama ka dego',
+          ],
+        },
+        {
+          id: 'gps',
+          tag: '04 • LIVE FLEET GPS',
+          title: 'La Socodka GPS-ka Dhammaan Basaska',
+          desc: 'Arag khariidad nool oo muujinaysa halka ay kala joogaan dhammaan basaskaaga, xawaaraha, joogsiyada, iyo waqtiga ay gaarayaan.',
+          bullets: [
+            'Dhammaan basaska hal khariidad gudaheed (Live Fleet Map)',
+            'Digniinno xawaare-dhaaf ah iyo ka-leexasho jidka ah',
+            'Taariikhda safarrada maalin kasta & masaafada la jaray',
+          ],
+        },
+      ],
+    },
+    camerasSection: {
+      eyebrow: 'Kormeerka Nidaamka',
+      title: 'Arag Sida Kaamirooyinka AI, Intercom & GPS-ku u Shaqeeyaan',
+      subtitle:
+        'Dooro qayb kasta oo hoose si aad u aragto muuqaalka 3D iyo xogta tooska ah ee kaamirooyinka AI, digniinaha, Intercom-ka, iyo khariidadda basaska.',
+      tabs: [
+        {
+          id: 'counting',
+          label: 'Tirinta Dadka (AI)',
+          badge: 'AI PASSENGER COUNTER',
+          headline: 'Ogoow tirada saxda ah ee saaran bas walba waqti kasta',
+          summary:
+            'Kaamirada AI ee saaran albaabka baska waxay si otomaatig ah u tirisaa ardayda iyo rakaabka soo fuula ama ka dega.',
+          stats: [
+            { label: 'Saaran Hadda', value: '34 Rakaab' },
+            { label: 'Soo Fuulay / Degay', value: '+42 / -8' },
+            { label: 'Saxnaanta AI', value: '99.2% Live' },
+          ],
+        },
+        {
+          id: 'safety',
+          label: 'Digniinta Gudaha & Dibadda',
+          badge: 'AI SAFETY ALERTS',
+          headline: 'Fariin degdeg ah haddii qalad gudaha ka dhaco ama shil dibadda ah',
+          summary:
+            'Maamulka waxaa u soo dhacaysa fariin haddii darawalku sigaar cabo, hurdo, ama qalad sameeyo — iyo haddii bannaanka shil ama qof la dardaray ka dhaco.',
+          stats: [
+            { label: 'Gudaha Baska', value: 'Sigaar / Hurdo Check' },
+            { label: 'Dibadda Baska', value: 'Shil & Dhacdo Guard' },
+            { label: 'Ogeysiiska', value: 'Fariin Degdeg ah' },
+          ],
+        },
+        {
+          id: 'intercom',
+          label: 'Intercom & Fariinta Guriga',
+          badge: 'INTERCOM + WAALIDKA',
+          headline: 'Wadahadal toos ah (Intercom) & ogeysiiska baska marka uu guriga gaaro',
+          summary:
+            'Darawalka iyo maamulka baska waxay ku wada hadlaan qalabka Intercom-ka, waalidiintana waxaa u dhacaysa fariin marka baska gurigooda ku soo dhow yahay ama yimaado.',
+          stats: [
+            { label: 'Qalabka Intercom', value: 'Cod Toos ah (2-Way)' },
+            { label: 'Fariinta Waalidka', value: 'Soo Dhow / Yimid' },
+            { label: 'Xiriirka', value: 'Live Sync' },
+          ],
+        },
+        {
+          id: 'gps',
+          label: 'GPS-ka Basaska',
+          badge: 'LIVE FLEET MAP',
+          headline: 'Arag halka ay kala joogaan dhammaan basaskaaga hal mar',
+          summary:
+            'Xafiiska maamulka wuxuu si toos ah u arkaa bas kasta halka uu marayo, xawaarihiisa, cidda kaxaysa, iyo waqtiga uu gaarayo goobta.',
+          stats: [
+            { label: 'Basaska Socda', value: '18 / 20 Active' },
+            { label: 'Xawaaraha Celcelis', value: '36 km/h' },
+            { label: 'Cusboonaysiinta', value: 'Live Sync' },
+          ],
+        },
+      ],
+    },
+    appsSection: {
+      eyebrow: 'Mobile Apps (3D Experience)',
+      title: 'Hal Nidaam oo Mobile ah: Darawalka, Waalidka & Maamulka',
+      subtitle:
+        'Dooro doorka aad rabto si aad uga dhex aragto taleefanka qaab 3D ah bogagga u soo baxaya Darawalka, Waalidka, iyo Maamulka (Org Admin).',
+      roles: [
+        {
+          id: 'driver',
+          label: 'Darawalka (Driver)',
+          badge: 'DRIVER APP',
+          title: 'Bogagga u Soo Baxaya Darawalka',
+          desc: 'Darawalku wuxuu taleefankiisa ka arkaa safarka u qorshaysan, joogsiyada xiga, liiska ardayda/rakaabka, iyo xiriirka Intercom-ka ee maamulka.',
+          features: [
+            'Bilow & Dhammee safarka hal gujin (Start / End Trip)',
+            'Wadahadal Intercom ah oo lala yeesho maamulka baska',
+            'Fariin otomaatig ah oo waalidka u baxda marka guriga la gaaro',
+          ],
+          pages: [
+            {
+              tabLabel: 'Safarka',
+              headerTitle: 'Safarka Subaxda • Bus #04',
+              statusBadge: 'SOCDA',
+              cards: [
+                { title: 'Joogsiga Xiga: KM4', subtitle: '400m • Fariinta waalidka way baxday', metric: '6 Arday' },
+                { title: 'Wadarta Saaran', subtitle: 'Kaamirada AI + Liiska', metric: '22 / 24' },
+                { title: 'Qalabka Intercom', subtitle: 'Xafiiska maamulka wuu xiran yahay', metric: 'Diyaar' },
+              ],
+            },
+            {
+              tabLabel: 'Ardayda',
+              headerTitle: 'Liiska Fuulitaanka • KM4',
+              statusBadge: 'CHECK-IN',
+              cards: [
+                { title: 'Axmed Cumar', subtitle: 'Fariinta guriga way baxday • 06:40 AM', metric: 'Fuulay ✓' },
+                { title: 'Xaliimo Xasan', subtitle: 'Fariinta guriga way baxday • 06:41 AM', metric: 'Fuushay ✓' },
+                { title: 'Cabdiqani Maxamed', subtitle: 'Gurigooda waa lagu soo dhow yahay', metric: 'La Ogeysiiyay' },
+              ],
+            },
+            {
+              tabLabel: 'Kaamiro',
+              headerTitle: 'Xaaladda Qalabka Baska',
+              statusBadge: 'ONLINE',
+              cards: [
+                { title: 'GPS Tracker', subtitle: 'Maka Al-Mukarama Rd', metric: '38 km/h' },
+                { title: 'Kaamirooyinka AI', subtitle: 'Gudaha & Dibadda way shaqaynayaan', metric: 'Active' },
+                { title: 'Qalabka Intercom', subtitle: 'Wadahadal toos ah oo diyaar ah', metric: 'Active' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'parent',
+          label: 'Waalidka (Parent)',
+          badge: 'PARENT APP',
+          title: 'Bogagga u Soo Baxaya Waalidka',
+          desc: 'Waalidku wuxuu helaa fariin marka baska gurigooda soo gaaro ama ku soo dhowaado, wuxuuna toos khariidadda uga arkaa baska ilmihiisa.',
+          features: [
+            'Fariin ku soo dhacaysa marka baska guriga yimaado ama soo dhow yahay',
+            'Khariidad toos ah oo muujinaysa meesha basku marayo',
+            'Ogeysiis degdeg ah marka ilmuhu baska raaco ama ka dego',
+          ],
+          pages: [
+            {
+              tabLabel: 'Khariidad',
+              headerTitle: 'Baska #04 • Gurigiina Ayuu Soo Gaaray',
+              statusBadge: 'SOO DHOW',
+              cards: [
+                { title: 'Basku Waa Soo Dhow Yahay', subtitle: '2 daqiiqo ayuu guriga ku imaanayaa', metric: '35 km/h' },
+                { title: 'Axmed Cumar', subtitle: 'Wuu fuulay baska 06:42 AM', metric: 'Saaran' },
+                { title: 'Darawalka: Maxamed', subtitle: 'Kaamirooyinka AI: Caadi', metric: 'Verified' },
+              ],
+            },
+            {
+              tabLabel: 'Fariimaha',
+              headerTitle: 'Fariimaha Guriga & Fuulitaanka',
+              statusBadge: 'LIVE ALERTS',
+              cards: [
+                { title: 'Basku wuu soo dhow yahay', subtitle: '2 daqiiqo ka hor gurigiina', metric: '06:39 AM' },
+                { title: 'Basku guriga wuu yimid', subtitle: 'Albaabka guriga ayuu taagan yahay', metric: '06:41 AM' },
+                { title: 'Ilmahaagu baska wuu raacay', subtitle: 'Xaqiijin kaamiro AI & darawal', metric: '06:42 AM' },
+              ],
+            },
+            {
+              tabLabel: 'Ilmaha',
+              headerTitle: 'Xogta Ardayga & Baska',
+              statusBadge: 'ACTIVE',
+              cards: [
+                { title: 'Axmed Cumar', subtitle: 'Fasalka 6aad • Route B-12', metric: 'Bus #04' },
+                { title: 'Ogeysiiska Guriga', subtitle: 'SMS & App fariimo way furan yihiin', metric: 'On' },
+                { title: 'Xiriirka Dugsiga', subtitle: 'Wac xafiiska gaadiidka', metric: '24/7' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'admin',
+          label: 'Maamulka (Org Admin)',
+          badge: 'ORG ADMIN APP',
+          title: 'Bogagga u Soo Baxaya Maamulka (Org Admin)',
+          desc: 'Maamulaha wuxuu helaa fariimaha haddii darawal sigaar cabo, hurdo, ama shil dibadda ka dhaco, wuxuuna darawalka kala hadlaa Intercom-ka isagoo eegaya dakhliga bas walba.',
+          features: [
+            'Fariin degdeg ah: sigaar cabid, hurdo, qalad darawal, ama shil dibadda ah',
+            'Hal gujin oo Intercom loogala hadlo darawalka baska',
+            'Dakhliga iyo kharashka bas kasta oo toos looga arko mobile-ka',
+          ],
+          pages: [
+            {
+              tabLabel: 'Basaska',
+              headerTitle: 'Xaaladda Dhammaan Basaska',
+              statusBadge: '18 ONLINE',
+              cards: [
+                { title: 'Bus #01 • Hodan Route', subtitle: '34 Rakaab • Intercom Diyaar', metric: '38 km/h' },
+                { title: 'Bus #04 • KM4 Route', subtitle: '22 Arday • Kaamirooyin AI OK', metric: '32 km/h' },
+                { title: 'Bus #07 • Wadajir', subtitle: '40 Rakaab • Safar Socda', metric: '41 km/h' },
+              ],
+            },
+            {
+              tabLabel: 'Dakhliga',
+              headerTitle: 'Dakhliga Bas Walba (Bishan)',
+              statusBadge: 'PROFIT +74%',
+              cards: [
+                { title: 'Bus #01 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,450 • Kharash $610', metric: '+$1,840' },
+                { title: 'Bus #04 • Dakhli & Faa’iido', subtitle: 'Dakhli $1,980 • Kharash $490', metric: '+$1,490' },
+                { title: 'Bus #07 • Dakhli & Faa’iido', subtitle: 'Dakhli $2,820 • Kharash $720', metric: '+$2,100' },
+              ],
+            },
+            {
+              tabLabel: 'Digniinaha',
+              headerTitle: 'Fariimaha Gudaha & Dibadda (AI)',
+              statusBadge: '24/7 GUARD',
+              cards: [
+                { title: 'Kormeerka Darawalka', subtitle: 'Sigaar cabid, hurdo & qaladaad', metric: '0 Khalad' },
+                { title: 'Dhacdooyinka Dibadda', subtitle: 'Shil ama qof la dardaro', metric: 'Nabad' },
+                { title: 'Tirinta Rakaabka AI', subtitle: 'Dhammaan basaska waa sax', metric: '99.2% Sync' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    financeSection: {
+      eyebrow: 'Maamulka Dakhliga Basaska',
+      title: 'Ogoow Bas Walba Waxa Ka Soo Gala & Waxa Ka Baxa',
+      subtitle:
+        'Xoogga waxaan saarnay in maamulku si cad u ogaado lacagta bas walba soo saaro — ha ahaato lacagta ardayda dugsiga ama dakhli kale oo gaadiid — iyo kharashkiisa.',
+      cards: [
+        {
+          tag: 'PER-BUS INCOME',
+          title: 'Dakhliga Bas Kasta (Arday ama Rakaab Kale)',
+          desc: 'Maamulku wuxuu si gaar ah u arkaa bas walba lacagta ka soo gasha bishii ama maalintii, ha ahaato bas qaada arday dugsi ama mid shaqooyin kale qabta.',
+        },
+        {
+          tag: 'FUEL & MAINTENANCE',
+          title: 'Kharashka Shidaalka, Dayactirka & Darawalka',
+          desc: 'Diiwaangeli shidaalka, adeegga dayactirka, iyo kharash kasta adigoo ku xiraya baska gaarka ah si aysan lacagtu isku qasmin.',
+        },
+        {
+          tag: 'NET PROFIT PER BUS',
+          title: 'Faa’iidada Saafiga ah & Warbixinta Maamulka',
+          desc: 'Isbarbardhig basaska midka ugu wax-soo-saarka badan iyo midka kharashka badan, adigoo xitaa la barbar dhigaya tirada dadka kaamiradu tirisay.',
+        },
+      ],
+      ledgerTitle: 'Tusaale: Warbixinta Dakhliga Bas Walba (Live P&L)',
+      ledgerSubtitle: 'Maamulku wuxuu isla markiiba arkaa dakhliga, kharashka, iyo faa’iidada bas kasta.',
+      buses: [
+        {
+          bus: 'Bus #01 (34 Seats)',
+          source: 'Ardayda Dugsiga + Qandaraas',
+          income: '$2,450',
+          expense: '$610',
+          profit: '+$1,840',
+        },
+        {
+          bus: 'Bus #04 (28 Seats)',
+          source: 'Ardayda Dugsiga',
+          income: '$1,980',
+          expense: '$490',
+          profit: '+$1,490',
+        },
+        {
+          bus: 'Bus #07 (45 Seats)',
+          source: 'Rakaab & Safarro Gaar ah',
+          income: '$2,820',
+          expense: '$720',
+          profit: '+$2,100',
+        },
+      ],
+      workflowTitle: 'Sida Nidaamka Loogu Xiro 3 Tallaabo',
+      workflowSteps: [
+        {
+          step: '01',
+          title: 'Rakibidda GPS, Intercom & Kaamirooyin AI',
+          desc: 'Waxaan basaskaaga ku rakibnaa GPS, qalabka Intercom-ka, iyo kaamirooyinka AI ee tirinta & ilaalinta.',
+        },
+        {
+          step: '02',
+          title: 'Dejinta Basaska & Fariimaha Waalidka',
+          desc: 'Waxaan ku xirnaa bas kasta waddadiisa, guryaha waalidiinta, iyo xisaabaadka dakhliga.',
+        },
+        {
+          step: '03',
+          title: 'Bilowga & Kormeerka Tooska ah',
+          desc: 'Maamulka, darawallada, iyo waalidiinta ayaa ka bilaaba isticmaalka app.raadsystems.tech & mobile.',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'Nala Soo Xiriir',
+      title: 'Diyaar ma u tahay inaad casriyeyso Dugsigaaga ama basaskaaga?',
+      subtitle:
+        'Nala soo xiriir maanta si aan kuu tusno Demo toos ah oo ku saabsan kaamirooyinka AI, Intercom-ka, fariimaha waalidka, GPS-ka, iyo dakhliga basaskaaga.',
+      infoTitle: 'Xogta Xafiiska & Xiriirka Tooska ah',
+      locationLabel: 'Goobta',
+      locationValue: 'Muqdisho, Soomaaliya',
+      emailLabel: 'Email-ka Rasmiga ah',
+      phonesLabel: 'Telefoon & WhatsApp',
+      hoursLabel: 'Saacadaha Shaqada',
+      hoursValue: 'Sabti – Khamiis: 8:00 AM – 6:00 PM',
+      formTitle: 'Dalbo Demo ama Warbixin',
+      nameLabel: 'Magacaaga Buuxa',
+      namePlaceholder: 'Tusaale: Cabdiraxmaan Maxamed',
+      schoolLabel: 'Magaca Dugsiga / Shirkadda Basaska',
+      schoolPlaceholder: 'Tusaale: Al-Nuur Academy ama Shirkadda Gaadiidka',
+      phoneLabel: 'Lambarka Telefoonka / WhatsApp',
+      phonePlaceholder: '+252 61 ...',
+      interestLabel: 'Adeegga aad danaynayso',
+      interests: [
+        'Dhammaan RAAD Platform (Kaamirooyin AI + Intercom + GPS + Dakhliga)',
+        'Kaamirooyinka AI & Digniinaha Gudaha/Dibadda',
+        'Qalabka Intercom, Fariinta Waalidka & GPS',
+        'Xisaabinta Dakhliga & Kharashka Bas Walba',
+      ],
+      messageLabel: 'Faahfaahin Kooban',
+      messagePlaceholder: 'Tirada basaska ama waxa aad u baahan tahay...',
+      sendWhatsapp: 'Ku Dir WhatsApp',
+      sendEmail: 'Ku Dir Email',
+      submitOnline: 'U Dir Shirkadda',
+      sentSuccess:
+        'Mahadsanid! Xogtaada waa la diyaariyay — haddii aadan toos ugu xirnayn server-ka, riix "Ku Dir WhatsApp" si kooxdu isla markiiba u aragto.',
+    },
+    assistant: {
+      prompts: [
+        'Nala soo xiriir 👋',
+        'Waydii Kaamirooyinka AI 🤖',
+        'Intercom & Fariinta Waalidka 🎙️',
+        'Dalbo Demo Bilaash ah ✨',
+      ],
+      headerTitle: 'Kaaliyaha RAAD (AI Agent)',
+      headerStatus: 'Diyaar u ah inuu ku caawiyo',
+      welcomeMessage:
+        'Salaan! Waxaan ahay kaaliyaha RAAD. Taabo mid ka mid ah su’aalaha hoose si aad u hesho jawaab degdeg ah, ama xogtaada toos ugu dir shirkadda.',
+      quickQuestionsTitle: 'Su’aalaha Diyaarsan (Taabo mid):',
+      faqs: [
+        {
+          id: 'cameras',
+          question: 'Maxay qabtaan kaamirooyinka AI iyo digniinaha?',
+          answer:
+            'Waxaan ku xirnaa kaamirooyin AI ah oo tiriya dadka soo fuula/baxa, ilaaliya gudaha & dibadda baska. Maamulka waxaa u soo dhacaysa fariin haddii darawalku sigaar cabo, hurdo, ama qalad sameeyo — iyo haddii bannaanka shil ama qof la dardaray ka dhaco.',
+        },
+        {
+          id: 'intercom',
+          question: 'Ma leeyahay Intercom & fariimaha waalidka?',
+          answer:
+            'Haa! Basku wuxuu leeyahay qalab Intercom ah oo darawalka & maamulku toos ugu wada hadlaan, iyo fariin u dhacda waalidka marka baska gurigooda soo gaaro ama ku soo dhow yahay.',
+        },
+        {
+          id: 'finance',
+          question: 'Sideen ku ogaan karaa dakhliga bas walba?',
+          answer:
+            'Nidaamka RAAD wuxuu bas kasta u sameeyaa xisaab u gaar ah: wuxuu diiwaangeliyaa dakhliga ka soo gala (ha ahaato arday dugsi ama rakaab kale), kharashka shidaalka & dayactirka, iyo faa’iidada saafiga ah.',
+        },
+        {
+          id: 'start',
+          question: 'Sideen u bilaabaa ama Demo u dalbadaa?',
+          answer:
+            'Buuxi xogta kooban ee hoose si aad toos ugu soo dirto shirkadda RAAD (ama WhatsApp-keenna +252 61 764 7621), kooxdeenna Muqdisho ayaa isla maanta kugula soo xiriiraysa.',
+        },
+      ],
+      contactPromptTitle: 'Toos ugu dir Shirkadda RAAD',
+      contactPromptDesc: 'Geli magacaaga iyo lambarkaaga si maamulka shirkaddu u helo fariintaada.',
+      openFormBtn: 'La Xiriir Kooxda / Dir Xogtaada',
+      namePlaceholder: 'Magacaaga buuxa',
+      orgPlaceholder: 'Magaca dugsiga ama shirkadda basaska',
+      phonePlaceholder: 'Telefoon / WhatsApp (+252...)',
+      notePlaceholder: 'Tirada basaska ama fariintaada...',
+      submitToSystem: 'U Dir Nidaamka Shirkadda',
+      sendWhatsappBtn: 'Toos ugu Dir WhatsApp',
+      submittedNotice: 'Xogtaada si guul ah ayaa loogu diray nidaamka shirkadda RAAD! Kooxdu way kula soo xiriiri doontaa.',
+      submittedLocalNotice:
+        'Xogtaada waa la diiwaangeliyay! Fadlan riix "Toos ugu Dir WhatsApp" si kooxdu isla ilbiriqsigan u aragto.',
+    },
+    footer: {
+      tagline:
+        'Nidaamka casriga ah ee GPS-ka basaska, kaamirooyinka AI, qalabka Intercom, fariimaha waalidka, iyo xisaabinta dakhliga bas walba.',
+      platformTitle: 'Nidaamka',
+      companyTitle: 'Xiriirka',
+      rights: 'Dhammaan xuquuqdu way dhowran tahay.',
+      builtFor: 'Loo dhisay dugsiyada & shirkadaha basaska Soomaaliya.',
     },
   },
 };

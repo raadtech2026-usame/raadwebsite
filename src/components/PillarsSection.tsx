@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, CheckCircle2, Eye, MapPinned, Users } from 'lucide-react';
+import { BellRing, CheckCircle2, MapPinned, Mic, Users } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -9,13 +9,13 @@ const iconMap: Record<string, { Icon: typeof Users; color: string; glow: string 
     color: 'text-[#10b981] bg-[#10b981]/10 border-[#10b981]/30',
     glow: 'rgba(16, 185, 129, 0.22)',
   },
-  adas: {
-    Icon: AlertTriangle,
+  safety: {
+    Icon: BellRing,
     color: 'text-[#60a5fa] bg-[#1e63ff]/15 border-[#1e63ff]/35',
     glow: 'rgba(30, 99, 255, 0.25)',
   },
-  dms: {
-    Icon: Eye,
+  intercom: {
+    Icon: Mic,
     color: 'text-sky-400 bg-sky-500/10 border-sky-400/30',
     glow: 'rgba(56, 189, 248, 0.22)',
   },
@@ -35,7 +35,7 @@ function PillarMiniVisual({ id }: { id: string }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
             <span className="relative inline-flex h-3 w-3 rounded-full bg-[#10b981]" />
           </span>
-          <span className="font-mono-tech text-xs text-slate-300">AI DOOR SENSOR • LIVE</span>
+          <span className="font-mono-tech text-xs text-slate-300">AI CAMERA • PEOPLE COUNT</span>
         </div>
         <div className="flex items-center gap-2 font-mono-tech text-xs font-bold">
           <span className="rounded bg-[#10b981]/15 px-2 py-0.5 text-[#34d399]">IN +42</span>
@@ -44,28 +44,28 @@ function PillarMiniVisual({ id }: { id: string }) {
       </div>
     );
   }
-  if (id === 'adas') {
+  if (id === 'safety') {
     return (
       <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-8 animate-pulse rounded-full bg-[#1e63ff]" />
-          <span className="font-mono-tech text-xs text-slate-300">ADAS RADAR • LANE OK</span>
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#60a5fa]" />
+          <span className="font-mono-tech text-xs text-slate-300">CABIN & ROAD AI GUARD</span>
         </div>
         <span className="rounded bg-[#1e63ff]/15 px-2 py-0.5 font-mono-tech text-xs font-bold text-[#60a5fa]">
-          18.4m SAFE
+          INSTANT ALERTS
         </span>
       </div>
     );
   }
-  if (id === 'dms') {
+  if (id === 'intercom') {
     return (
       <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="h-3 w-3 animate-pulse rounded-full border-2 border-sky-400" />
-          <span className="font-mono-tech text-xs text-slate-300">DRIVER EYE TRACK</span>
+          <span className="h-2.5 w-2.5 animate-ping rounded-full bg-sky-400" />
+          <span className="font-mono-tech text-xs text-slate-300">INTERCOM + HOME SMS</span>
         </div>
         <span className="rounded bg-sky-500/15 px-2 py-0.5 font-mono-tech text-xs font-bold text-sky-300">
-          98% FOCUSED
+          2-WAY VOICE
         </span>
       </div>
     );
