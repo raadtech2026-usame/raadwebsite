@@ -166,7 +166,7 @@ export const translations: Record<Language, TranslationSchema> = {
       demo: 'Request Demo',
     },
     hero: {
-      badge: 'RAAD Platform • Mogadishu, Somalia',
+      badge: 'RAAD Systems • School Bus Tracking • Mogadishu, Somalia',
       titleStart: 'Smart ',
       titleHighlight: 'Bus Fleet, AI Cameras',
       titleEnd: ' & Per-Bus Finance',
@@ -611,7 +611,7 @@ export const translations: Record<Language, TranslationSchema> = {
       demo: 'Dalbo Demo',
     },
     hero: {
-      badge: 'RAAD Platform • Muqdisho, Soomaaliya',
+      badge: 'RAAD Systems • La Socodka Baska Dugsiga • Muqdisho',
       titleStart: 'Maamulka Casriga ah ee ',
       titleHighlight: 'Basaska & Kaamirooyinka AI',
       titleEnd: ' + Xisaabinta Dakhliga',

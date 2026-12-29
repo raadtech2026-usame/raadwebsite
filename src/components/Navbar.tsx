@@ -1,13 +1,26 @@
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { ExternalLink, Globe, Menu, X } from 'lucide-react';
 import logoRaad from '../assets/logo-raad.png';
 import { useLanguage } from '../i18n/LanguageContext';
+import { Language } from '../i18n/translations';
+import { LANG_PATH } from '../seo';
 
 const APP_URL = import.meta.env.VITE_APP_URL || 'https://app.raadsystems.tech';
 
 export function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Real links, so search engines find both languages; a click switches without a reload.
+  const langLink = (next: Language) => ({
+    href: LANG_PATH[next],
+    hrefLang: next,
+    onClick: (e: MouseEvent) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      setLang(next);
+    },
+  });
 
   const navLinks = [
     { href: '#platform', label: t.nav.platform },
@@ -54,9 +67,8 @@ export function Navbar() {
             aria-label="Language switcher"
           >
             <Globe className="ml-2 mr-1 h-3.5 w-3.5 text-slate-400" />
-            <button
-              type="button"
-              onClick={() => setLang('so')}
+            <a
+              {...langLink('so')}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 lang === 'so'
                   ? 'bg-[#1e63ff] text-white shadow-sm'
@@ -64,10 +76,9 @@ export function Navbar() {
               }`}
             >
               SO
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
+            </a>
+            <a
+              {...langLink('en')}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                 lang === 'en'
                   ? 'bg-[#1e63ff] text-white shadow-sm'
@@ -75,7 +86,7 @@ export function Navbar() {
               }`}
             >
               EN
-            </button>
+            </a>
           </div>
 
           <a
@@ -97,13 +108,12 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setLang(lang === 'so' ? 'en' : 'so')}
+          <a
+            {...langLink(lang === 'so' ? 'en' : 'so')}
             className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-200"
           >
             {lang === 'so' ? 'EN' : 'SO'}
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
